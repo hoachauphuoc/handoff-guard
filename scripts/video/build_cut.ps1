@@ -11,6 +11,10 @@
 #   fade               crossfade (seconds) into this row; starts a new group
 #   label, caption     an on-picture label; the caption (word for word from docs/VIDEO.md)
 # Holds are frozen frames because gfxcapture writes no frame while a window is idle.
+# Chrome takes (base 112) carry the browser extension's marks: its action labels are covered, from
+# label-masks.csv in the takes folder (written by find_labels.py), by the same rectangle from a frame
+# without the label, and its border, which glows about
+# 30 px into the window, is cut off by a 1.035x crop of the picture.
 param(
   [string]$Takes = (Join-Path $PSScriptRoot '..\..\demo\video\2026-11-29'),
   [string]$Out = 'handoff-guard-draft-v2.mp4',
@@ -50,6 +54,8 @@ function New-Card([string]$seg, [double]$len, [object[]]$lines) {
 }
 
 $rows = Import-Csv (Join-Path $PSScriptRoot 'edl.csv') -Delimiter '|'
+$maskFile = Join-Path $Takes 'label-masks.csv'
+$masks = if (Test-Path $maskFile) { @(Import-Csv $maskFile -Delimiter '|') } else { @() }
 
 # Voice-over: each caption is read by Windows text-to-speech, word for word. When the voice needs
 # longer than its rows run, the last row of that caption holds its frame for the difference.
@@ -101,7 +107,18 @@ foreach ($r in $rows) {
         @('Install link: in the Devpost entry.', $font, 36, '0xCBD5E1', 'h/2+10')) }
     default {
       $speed = [double]$r.speed; $hold = [double]$r.hold; $base = [double]$r.base
-      $vf = @('scale=1920:-2')  # the terminal take is 1902 px wide; every coordinate in edl.csv assumes 1920
+      $vf = @(); $patchIn = @(); $over = ''; $k = 0
+      $takeFile = Join-Path $Takes "$($r.take).mp4"
+      foreach ($m in ($masks | Where-Object { $_.take -eq $r.take -and [double]$_.t2 -gt $in -and [double]$_.t1 -lt $in + $len -and [int]$_.y -lt 1000 })) {
+        # A clean plate: the same rectangle from a frame just after the label is gone (or just before it came,
+        # at the end of a take). The pointer stays where it acted, so the plate keeps it; a blur left smears.
+        $k++; $plate = "p$($i)_$k.png"
+        $at = [double]$m.t2 + 0.1; if ($at -ge (Get-Duration $takeFile) - 0.2) { $at = [Math]::Max(0, [double]$m.t1 - 0.1) }
+        Invoke-Ff @('-ss',$at,'-i',$takeFile,'-frames:v','1','-vf',"crop=$($m.w):$($m.h):$($m.x):$($m.y)",$plate)
+        $patchIn += @('-loop','1','-i',$plate)
+        $over += "[v$($k-1)][$($k):v]overlay=x=$($m.x):y=$($m.y):shortest=1:enable='between(t,$([double]$m.t1 - $in),$([double]$m.t2 - $in))'[v$k];"
+      }
+      $vf += 'scale=1920:-2'  # the terminal take is 1902 px wide; every coordinate in edl.csv assumes 1920
       foreach ($b in ($r.box -split ';' | Where-Object { $_ })) {
         $geo, $span = $b -split '@'; $t1, $t2 = $span -split '-'
         $vf += "drawbox=$($geo -replace ',',':'):color=0xEF4444:t=6:enable='between(t,$([double]$t1 - $in),$([double]$t2 - $in))'"
@@ -116,6 +133,7 @@ foreach ($r in $rows) {
         $vf += "scale=w='trunc(1920*$z/2)*2':h='trunc(884*$z/2)*2':eval=frame"
         $vf += "crop=1920:884:x='$zx*$s*$z':y='($zy-$base)*$s*$z'"
       }
+      if ($base -eq 112) { $vf += 'crop=1856:854:32:15,scale=1920:884' }
       $vf += "setpts=(PTS-STARTPTS)/$speed"
       if ($r.label) {
         Write-Text "l$i.txt" $r.label
@@ -126,7 +144,8 @@ foreach ($r in $rows) {
       Write-Text "s$i.txt" $r.step; Write-Text "w$i.txt" $r.who
       $vf += Get-Text "s$i.txt" $bold 30 '0xFACC15' '12' '28'
       $vf += Get-Text "w$i.txt" $font 28 '0xCBD5E1' '13' 'w-tw-28'
-      Invoke-Ff (@('-ss',$in,'-t',$len,'-i',(Join-Path $Takes "$($r.take).mp4"),'-vf',($vf -join ',')) + $enc + @($seg))
+      $graph = "[0:v]null[v0];$over[v$k]$($vf -join ',')[out]"
+      Invoke-Ff (@('-ss',$in,'-t',$len,'-i',$takeFile) + $patchIn + @('-filter_complex',$graph,'-map','[out]') + $enc + @($seg))
     }
   }
   $dur = Get-Duration $seg
