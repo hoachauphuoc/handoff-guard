@@ -50,11 +50,42 @@ function New-Card([string]$seg, [double]$len, [object[]]$lines) {
 }
 
 $rows = Import-Csv (Join-Path $PSScriptRoot 'edl.csv') -Delimiter '|'
+
+# Voice-over: each caption is read by Windows text-to-speech, word for word. When the voice needs
+# longer than its rows run, the last row of that caption holds its frame for the difference.
+Add-Type -AssemblyName System.Speech
+function Get-RowLength($r) {
+  $len = [double]$r.out - [double]$r.in
+  if ($r.take -like 'CARD*') { $len } else { $len / [double]$r.speed + [double]$r.hold }
+}
+$voices = @(); $extra = @{}; $prev = ''; $planned = 0.0; $lastRow = -1
+for ($k = 0; $k -le $rows.Count; $k++) {
+  $r = if ($k -lt $rows.Count) { $rows[$k] } else { $null }
+  if ($r -and $r.caption -and $r.caption -eq $prev) { $planned += Get-RowLength $r; $lastRow = $k; continue }
+  if ($prev) {
+    $wav = 'voice{0:00}.wav' -f $voices.Count
+    $tts = New-Object System.Speech.Synthesis.SpeechSynthesizer
+    $tts.SelectVoice('Microsoft David Desktop')
+    $tts.SetOutputToWaveFile((Join-Path $work $wav), (New-Object System.Speech.AudioFormat.SpeechAudioFormatInfo 48000, 'Sixteen', 'Mono'))
+    $tts.Speak($prev); $tts.Dispose()
+    $need = (Get-Duration $wav) + 0.8 - $planned  # 0.3 s lead-in and 0.5 s of air after the line
+    if ($need -gt 0) { $extra[$lastRow] = $need }
+    $voices += $wav
+  }
+  if ($r -and $r.caption) {
+    $prev = $r.caption; $lastRow = $k
+    $planned = Get-RowLength $r
+  } else { $prev = '' }
+}
+
 $groups = @(); $cues = @(); $clock = 0.0; $i = 0
 foreach ($r in $rows) {
   $i++
   $seg = 'seg{0:00}.mp4' -f $i
   $in = [double]$r.in; $len = [double]$r.out - $in
+  if ($extra.ContainsKey($i - 1)) {
+    if ($r.take -like 'CARD*') { $len += $extra[$i - 1] } else { $r.hold = [string]([double]$r.hold + $extra[$i - 1]) }
+  }
   switch ($r.take) {
     'CARD_TITLE' { New-Card $seg $len @(
         @('Handoff Guard', $bold, 110, 'white', 'h/2-200'),
@@ -134,9 +165,22 @@ Invoke-Ff ($inputs + @('-filter_complex',($chain -join ';'),'-map',"[$last]") + 
 
 $srt = for ($k = 0; $k -lt $cues.Count; $k++) { "$($k + 1)`n$(Format-Srt $cues[$k].start) --> $(Format-Srt $cues[$k].end)`n$($cues[$k].text)`n" }
 Write-Text 'captions.srt' ($srt -join "`n")
+# The same captions as a separate English subtitle file, for the video host's CC track.
+Copy-Item 'captions.srt' (Join-Path $Takes ([IO.Path]::ChangeExtension($Out, '.en.srt'))) -Force
+if ($voices.Count -ne $cues.Count) { throw "voice lines ($($voices.Count)) and captions ($($cues.Count)) differ" }
+
+# Each voice line starts 0.3 s after its caption appears.
+$audio = @(); $mix = @()
+for ($k = 0; $k -lt $cues.Count; $k++) {
+  $audio += @('-i', $voices[$k])
+  $ms = [math]::Round(($cues[$k].start + 0.3) * 1000)
+  $mix += "[$($k + 1):a]adelay=$($ms)[v$k]"
+}
+$mix += (($(for ($k = 0; $k -lt $cues.Count; $k++) { "[v$k]" }) -join '') + "amix=inputs=$($cues.Count):normalize=0,apad,aformat=channel_layouts=stereo[aout]")
 # libass units are 1/288 of the height: size 11 is about 41 px; two lines sit inside the 140 px bar.
 $style = 'FontName=Segoe UI,FontSize=11,Bold=1,PrimaryColour=&H00FFFFFF,BorderStyle=1,Outline=0,Shadow=0,MarginV=9,MarginL=60,MarginR=60'
-Invoke-Ff @('-i','joined.mp4','-f','lavfi','-i','anullsrc=r=48000:cl=stereo',
-  '-vf',"subtitles=captions.srt:force_style='$style'",'-r','30','-c:v','libx264','-preset','medium','-crf','18',
-  '-pix_fmt','yuv420p','-c:a','aac','-shortest','-movflags','+faststart',(Join-Path $Takes $Out))
+Invoke-Ff (@('-i','joined.mp4') + $audio + @('-filter_complex',
+  ("[0:v]subtitles=captions.srt:force_style='$style'[vout];" + ($mix -join ';')),'-map','[vout]','-map','[aout]',
+  '-r','30','-c:v','libx264','-preset','medium','-crf','18','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k',
+  '-shortest','-movflags','+faststart',(Join-Path $Takes $Out)))
 '{0} segments in {1} groups, {2:N1} s ({3})' -f $i, $groups.Count, $clock, ([TimeSpan]::FromSeconds($clock).ToString('m\:ss'))
