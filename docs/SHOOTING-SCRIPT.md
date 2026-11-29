@@ -192,7 +192,7 @@ Claude, in window A:
 
 ## Captions
 
-Captions only, no voice-over (owner's choice, 2026-11-27). The words are the Captions column of `docs/VIDEO.md`, word for word: at most two lines on screen at a time, each line on screen for at least 1.5 s.
+English captions and a voice-over that reads each caption (owner's choice, 2026-11-29; captions only before that). The voice is Windows text-to-speech (Microsoft David), made by the build script; when a line needs longer than its shots, the last shot holds its frame. The words are the Captions column of `docs/VIDEO.md`, word for word: at most two lines on screen at a time, each line on screen for at least 1.5 s.
 
 ## The cut
 
@@ -216,7 +216,7 @@ Captions only, no voice-over (owner's choice, 2026-11-27). The words are the Cap
 
   The takes have no pointer, so boxes mark results only, never a guessed click target.
 - ffmpeg burns in the captions and puts the labels of `docs/VIDEO.md` on the MCP and bounce shots.
-- Output: 1920×1080, 30 fps, H.264 with a silent audio track, 4:45 or less.
+- Output: 1920×1080, 30 fps, H.264 with the voice track (AAC), 4:45 or less, and the captions as an English `.en.srt` file beside it.
 - Before the owner sees it, a contact sheet of the cut is checked: no caption hides panel text, no email or token is visible, and every zoom and box lands on its line.
 
 | Step in the band | Takes | On-screen label |
