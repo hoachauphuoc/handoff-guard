@@ -10,11 +10,11 @@ One work item, MOBL-53 on one-atlas-hxpc.atlassian.net, carries the whole story:
 
 | Window | Signed in as | Where | Takes |
 |---|---|---|---|
-| A | The owner: project administrator of MOBL, the sender. A second Chrome profile with Claude in Chrome | Left monitor, full screen (F11), Jira at 110% | T1, T1b, T2, T5, T7, T8a, T9, T11, T10 and every reset |
-| B | Meo Vat IT, the receiver. The Chrome profile whose Claude in Chrome is "Browser 1" | Primary monitor, full screen (F11), Jira at 110% | T3a, T3b, T6, T6b, T8b, T12 |
+| A | The owner: project administrator of MOBL, the sender. The built-in browser pane of the Claude app (owner's choice, 2026-11-29: the extension never connected in a second Chrome profile) | The Claude app, maximized on the primary monitor; the cut crops the pane's tab and address bars | T1, T1b, T2, T5, T7, T8a, T9, T11, T10 and every reset |
+| B | Meo Vat IT, the receiver. The Chrome profile whose Claude in Chrome is "Browser 1" | Full screen (F11), Jira at 110%; it is brought to the front for its takes, one monitor is enough | T3a, T3b, T6, T6b, T8b, T12 |
 | C | Claude Code in a terminal that Claude opens, with the `handoff-guard` MCP server signed in as Meo Vat IT | Primary monitor, maximized | T4 |
 
-Every panel step uses the production app, "Handoff Guard". The development app is still installed on this site. Claude never picks its panel or its agent, and never moves an item to "In Progress", where the development validator answers.
+Every panel step uses the production app, "Handoff Guard". The development app is still installed on this site; its panel was removed from MOBL-53 for both accounts ("More actions for Handoff Guard", Remove) on 2026-11-29, so only one panel is filmed. Claude never picks its panel or its agent, and never moves an item to "In Progress", where the development validator answers.
 
 ## Owner setup
 
@@ -62,7 +62,7 @@ The same five steps are the reset for a retake.
 
 ## How a take is filmed
 
-- The capture of the take's window starts in the background, in the same message as the browser actions: ffmpeg `gfxcapture` by window handle, cursor off, 30 fps, a fixed length, H.264 to `demo/video/<date>/<take>.mp4`. `demo/` is git-ignored and never pushed. If `gfxcapture` fails in the test, `ddagrab` of that window's monitor is used instead.
+- The capture of the take's window starts in the background, in the same message as the browser actions: ffmpeg `gfxcapture` by window handle, cursor off, 30 fps, H.264 to `demo/video/<date>/<take>.mp4`. `gfxcapture` gives a frame only when the window changes, so an idle page never reaches a fixed length: the take is written as fragmented mp4 and ended by stopping ffmpeg, and the last fragment is lost (the end frame is read 2-3 s before the end). Each take starts and ends with a hover or scroll to force a frame. Idle time is missing from the take, so holds are frozen frames in the cut. `demo/` is git-ignored and never pushed. If `gfxcapture` fails in the test, `ddagrab` of that window's monitor is used instead.
 - The actions open with a 2-second wait, so the take starts after the capture does. A "hold" is a wait.
 - Claude finds what it clicks by its text on the page, not from screenshots, and checks the end of each take the same way.
 - A take whose end check fails is reset and filmed again, at most twice. After that it is skipped and reported.
@@ -98,7 +98,7 @@ End check: the status stays To Do.
 End check: "Not accepted" with the reason `Your read-back gives 2027-01-15, later than 2026-12-31, the latest date "Work ships by the end of 2026" allows.` Below it: the "Model-written" label and "Written by a model (Forge LLMs (Claude Haiku 4.5)). The reasons above are the rule check's; this sentence does not change them." If it reads "No model explanation: ..." instead, retry once. If that stays, keep the take (the panel names the source) and change the scene 3 caption about Forge LLMs. The model's sentence differs from run to run; the reason above it comes from code and does not change.
 
 **T4. Scene 6 (a), the same check over MCP. Window C, S1, before T5.**
-1. Claude opens a maximized terminal in the repo folder running `claude --allowedTools mcp__handoff-guard__check-handoff "Run the handoff-guard check-handoff tool on MOBL-53 and show the verdict and the findings as the tool returned them."`, captures it for 30 s, then closes it.
+1. Claude opens a maximized console window (conhost, titled HG-T4) in the repo folder running `claude "Run the handoff-guard check-handoff tool on MOBL-53 and show the verdict and the findings as the tool returned them." --no-chrome --allowedTools=mcp__handoff-guard__check-handoff`, captures it for about 75 s, then closes it. The prompt comes first because `--allowedTools` takes a list and would swallow it; `--no-chrome` skips the question about the Chrome extension, which otherwise leaves the window idle; `CLAUDE_CODE_CHILD_SESSION` is removed from the environment so no warning line shows. The console gives no frames to `gfxcapture`, so it is captured with `gdigrab` by window title, set topmost, cropped to even dimensions.
 
 End check: the call to `check-handoff` with `issueKey: "MOBL-53"`, then Blocked and the four findings of T1. The cut crops away the welcome banner. No token, account or email may be on screen.
 
@@ -142,7 +142,7 @@ End check (B): "Changed since you acknowledged: due date moved from 2026-12-15 t
 End check: the people (or "returned nothing"), the note that no rule checks them, and "Source: Jira read as you, rule check, Teamwork Graph. Nothing in this section is stored."
 
 **T9. Scene 5 (c), Rovo for an administrator. Window A.**
-1. Open Rovo, pick the production agent "Handoff Guard" and start a new chat (or start from the panel, pre-flight item 6).
+1. The picker shows two identical "Handoff Guard" agents, so the chat is opened from the production panel: "Show everything", "Show handoff brief and Rovo tools", "Explain with Rovo". The edit cuts the first answer.
 2. Type: `Would the filter prioritee = Highest work as a rule in MOBL?`
 3. Wait for Jira's own error, quoted, and an offer of `priority = Highest`.
 4. Type: `Yes, check priority = Highest and draft it as a rule called "Only Highest priority goes to review".`
@@ -197,7 +197,7 @@ Captions only, no voice-over (owner's choice, 2026-11-27). The words are the Cap
 ## The cut
 
 - A script in `scripts/video/` builds the cut from the takes in `demo/video/<date>/`, a list of in and out points per take, and the captions file.
-- The in and out points come from ffmpeg's scene-change and freeze logs of each take (text), not from watching it. Long waits (the panel loading, Rovo thinking) are cut.
+- `scripts/video/build_cut.ps1` reads `scripts/video/edl.csv`: per segment the take, in and out, speed, hold, crop preset, label and caption. The in and out points were picked from a 20-frame contact sheet of each take with timestamps. Long waits (the panel loading, Rovo thinking) are sped up or cut.
 - ffmpeg draws the title and closing cards, burns in the captions, and puts the labels of `docs/VIDEO.md` on the MCP and bounce shots.
 - Output: 1920×1080, 30 fps, H.264 with a silent audio track, 4:45 or less.
 - Before the owner sees it, one frame per scene is checked at half size: no caption hides panel text, and no email or token is visible.
