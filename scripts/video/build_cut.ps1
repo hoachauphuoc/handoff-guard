@@ -1,36 +1,37 @@
 # Builds the demo cut from the takes in demo/ (git-ignored) and edl.csv.
-# edl.csv is '|'-separated, one row per segment: take, in and out (seconds in the take), speed,
-# hold (seconds the last frame is frozen), crop preset, an on-screen label, and the caption.
-# Holds are frozen frames because gfxcapture writes no frame while a window is idle, so a take
-# runs shorter than the time it was on screen.
+# Frame: a 56 px band on top (the step, and whose screen it is), the picture in 1920x884, and a
+# 140 px bar at the bottom for the caption, so a caption never covers the panel.
+# edl.csv is '|'-separated, one row per segment:
+#   take, in, out      seconds in the take (or CARD_TITLE, CARD_FIGURE, CARD_CLOSE)
+#   speed, hold        playback speed; seconds the last frame is frozen
+#   base               top of the full-width 1920x884 strip taken from the take
+#   zoom               x,y,w@t: the region (take pixels) reached by t (take seconds) in 0.6 s; @- = from the start
+#   box                x,y,w,h@t1-t2: a red box (take pixels) shown between take seconds t1 and t2
+#   step, who          the band's left and right text
+#   fade               crossfade (seconds) into this row; starts a new group
+#   label, caption     an on-picture label; the caption (word for word from docs/VIDEO.md)
+# Holds are frozen frames because gfxcapture writes no frame while a window is idle.
 param(
   [string]$Takes = (Join-Path $PSScriptRoot '..\..\demo\video\2026-11-29'),
-  [string]$Out = 'handoff-guard-draft.mp4',
+  [string]$Out = 'handoff-guard-draft-v2.mp4',
   [string]$Ffmpeg = 'ffmpeg'
 )
 $ErrorActionPreference = 'Stop'
 $Takes = (Resolve-Path $Takes).Path
+$ffprobe = if (Split-Path $Ffmpeg) { Join-Path (Split-Path $Ffmpeg) 'ffprobe.exe' } else { 'ffprobe' }
 $work = Join-Path $Takes 'cut-work'
 New-Item -ItemType Directory -Force $work | Out-Null
 Set-Location $work  # filters below name their text files relative to here, which avoids escaping Windows paths
 $font = "C\:/Windows/Fonts/segoeui.ttf"
 $bold = "C\:/Windows/Fonts/segoeuib.ttf"
-
-# Each preset fills 1920x1080. The pane takes are 1920x1040 with the pane's tab and address bars
-# in the top 145 px; Meo's Chrome takes carry the extension's badge in Jira's top bar (40-90 px),
-# so that bar is cropped away.
-$crops = @{
-  pane     = 'crop=1564:880:280:150,scale=1920:1080'
-  panefull = 'crop=1920:890:0:148,pad=1920:1080:0:95:white'
-  chrome   = 'crop=1680:945:200:95,scale=1920:1080'
-  term     = 'crop=1280:720:0:0,scale=1920:1080'
-}
+$bg = '0x111827'
 $enc = @('-r','30','-c:v','libx264','-preset','medium','-crf','18','-pix_fmt','yuv420p','-an')
 
 function Invoke-Ff([string[]]$a) {
   & $Ffmpeg -hide_banner -loglevel error -y @a
   if ($LASTEXITCODE -ne 0) { throw "ffmpeg failed: $($a -join ' ')" }
 }
+function Get-Duration([string]$file) { [double](& $ffprobe -v error -show_entries format=duration -of csv=p=0 $file) }
 function Write-Text([string]$name, [string]$text) {
   [IO.File]::WriteAllText((Join-Path $work $name), $text, (New-Object Text.UTF8Encoding $false))
 }
@@ -38,53 +39,104 @@ function Format-Srt([double]$s) {
   $t = [TimeSpan]::FromMilliseconds([math]::Round($s * 1000))
   '{0:00}:{1:00}:{2:00},{3:000}' -f [int]$t.TotalHours, $t.Minutes, $t.Seconds, $t.Milliseconds
 }
+function Get-Text([string]$file, [string]$f, [int]$size, [string]$color, [string]$y, [string]$x = '(w-tw)/2') {
+  "drawtext=fontfile='$f':expansion=none:textfile=$($file):fontsize=$($size):fontcolor=$($color):line_spacing=12:x=$($x):y=$y"
+}
+# A card is a full dark frame; its lines are (text, font, size, colour, y).
+function New-Card([string]$seg, [double]$len, [object[]]$lines) {
+  $vf = @(); $k = 0
+  foreach ($l in $lines) { $k++; $n = "$([IO.Path]::GetFileNameWithoutExtension($seg))_$k.txt"; Write-Text $n $l[0]; $vf += Get-Text $n $l[1] $l[2] $l[3] $l[4] }
+  Invoke-Ff (@('-f','lavfi','-i',"color=c=$($bg):s=1920x1080:r=30:d=$len",'-vf',($vf -join ',')) + $enc + @($seg))
+}
 
 $rows = Import-Csv (Join-Path $PSScriptRoot 'edl.csv') -Delimiter '|'
-$list = @(); $cues = @(); $clock = 0.0; $i = 0
+$groups = @(); $cues = @(); $clock = 0.0; $i = 0
 foreach ($r in $rows) {
   $i++
   $seg = 'seg{0:00}.mp4' -f $i
-  $len = [double]$r.out - [double]$r.in
-  if ($r.take -eq 'CARD_TITLE') {
-    Write-Text 't1.txt' 'Handoff Guard: the read-back gate for Jira handoffs'
-    Write-Text 't2.txt' "For release owners and team leads: in two large open-source projects, 37-44% of bug reports`nwere reassigned, and reassigned reports took longer to fix (Jeong et al., 2009)."
-    $vf = "drawtext=fontfile='$bold':expansion=none:textfile=t1.txt:fontsize=72:fontcolor=white:x=(w-tw)/2:y=h/2-120," +
-          "drawtext=fontfile='$font':expansion=none:textfile=t2.txt:fontsize=36:fontcolor=0xDDDDDD:line_spacing=14:x=(w-tw)/2:y=h/2+20"
-    Invoke-Ff (@('-f','lavfi','-i',"color=c=0x172B4D:s=1920x1080:r=30:d=$len",'-vf',$vf) + $enc + @($seg))
-    $dur = $len
-  } elseif ($r.take -eq 'CARD_CLOSE') {
-    # The refused January read-back again, under the names of what the video showed.
-    Write-Text 'c1.txt' 'Rovo agent, Forge LLMs, Jira workflow validator, Rovo MCP server, Teamwork Graph'
-    $vf = "$($crops.chrome),drawbox=x=0:y=0:w=iw:h=110:color=0x172B4D@0.92:t=fill," +
-          "drawtext=fontfile='$bold':expansion=none:textfile=c1.txt:fontsize=40:fontcolor=white:x=(w-tw)/2:y=34"
-    Invoke-Ff (@('-ss',$r.in,'-i',(Join-Path $Takes 'T03a.mp4'),'-frames:v','1','-vf',$vf,'close.png'))
-    Invoke-Ff (@('-loop','1','-t',$len,'-i','close.png','-vf','fps=30') + $enc + @($seg))
-    $dur = $len
-  } else {
-    $speed = [double]$r.speed; $hold = [double]$r.hold
-    $vf = "setpts=(PTS-STARTPTS)/$speed,$($crops[$r.crop])"
-    if ($r.label) {
-      Write-Text "l$i.txt" $r.label
-      $vf += ",drawtext=fontfile='$bold':expansion=none:textfile=l$i.txt:fontsize=34:fontcolor=white:box=1:boxcolor=0x172B4D@0.9:boxborderw=18:x=40:y=40"
+  $in = [double]$r.in; $len = [double]$r.out - $in
+  switch ($r.take) {
+    'CARD_TITLE' { New-Card $seg $len @(
+        @('Handoff Guard', $bold, 110, 'white', 'h/2-200'),
+        @('The read-back gate for Jira handoffs', $font, 52, '0xFACC15', 'h/2-50'),
+        @('Rules decide the verdict in plain code. Models only explain.', $font, 36, '0xCBD5E1', 'h/2+50')) }
+    'CARD_FIGURE' { New-Card $seg $len @(
+        @('37-44%', $bold, 150, 'white', 'h/2-230'),
+        @("of bug reports were reassigned in two large open-source projects,`nand reassigned reports took longer to fix.", $font, 44, 'white', 'h/2-20'),
+        @('Jeong et al., 2009', $font, 32, '0xCBD5E1', 'h/2+120')) }
+    'CARD_CLOSE' { New-Card $seg $len @(
+        @('Rules decide. Models explain.', $bold, 96, 'white', 'h/2-240'),
+        @(('Rovo agent', 'Forge LLMs', 'Jira workflow validator', 'Rovo MCP server', 'Teamwork Graph' -join "  $([char]0xB7)  "), $font, 38, '0xFACC15', 'h/2-80'),
+        @('Install link: in the Devpost entry.', $font, 36, '0xCBD5E1', 'h/2+10')) }
+    default {
+      $speed = [double]$r.speed; $hold = [double]$r.hold; $base = [double]$r.base
+      $vf = @('scale=1920:-2')  # the terminal take is 1902 px wide; every coordinate in edl.csv assumes 1920
+      foreach ($b in ($r.box -split ';' | Where-Object { $_ })) {
+        $geo, $span = $b -split '@'; $t1, $t2 = $span -split '-'
+        $vf += "drawbox=$($geo -replace ',',':'):color=0xEF4444:t=6:enable='between(t,$([double]$t1 - $in),$([double]$t2 - $in))'"
+      }
+      $vf += "crop=1920:884:0:$base"
+      if ($r.zoom) {
+        $geo, $at = $r.zoom -split '@'; $zx, $zy, $zw = $geo -split ','
+        $a = if ($at -eq '-') { -1 } else { [double]$at - $in }
+        # Smoothstep from the whole strip to the region over 0.6 s: the strip is scaled up per frame and a
+        # fixed 1920x884 window is cut from it (zoompan was tried and multiplied the frames of these takes).
+        $p = "clip((t-($a))/0.6,0,1)"; $s = "($p*$p*(3-2*$p))"; $z = "(1920/(1920+($zw-1920)*$s))"
+        $vf += "scale=w='trunc(1920*$z/2)*2':h='trunc(884*$z/2)*2':eval=frame"
+        $vf += "crop=1920:884:x='$zx*$s*$z':y='($zy-$base)*$s*$z'"
+      }
+      $vf += "setpts=(PTS-STARTPTS)/$speed"
+      if ($r.label) {
+        Write-Text "l$i.txt" $r.label
+        $vf += "drawtext=fontfile='$bold':expansion=none:textfile=l$i.txt:fontsize=34:fontcolor=white:box=1:boxcolor=0x172B4D@0.9:boxborderw=18:x=40:y=40"
+      }
+      if ($hold -gt 0) { $vf += "tpad=stop_mode=clone:stop_duration=$hold" }
+      $vf += "pad=1920:1080:0:56:color=$bg"
+      Write-Text "s$i.txt" $r.step; Write-Text "w$i.txt" $r.who
+      $vf += Get-Text "s$i.txt" $bold 30 '0xFACC15' '12' '28'
+      $vf += Get-Text "w$i.txt" $font 28 '0xCBD5E1' '13' 'w-tw-28'
+      Invoke-Ff (@('-ss',$in,'-t',$len,'-i',(Join-Path $Takes "$($r.take).mp4"),'-vf',($vf -join ',')) + $enc + @($seg))
     }
-    if ($hold -gt 0) { $vf += ",tpad=stop_mode=clone:stop_duration=$hold" }
-    Invoke-Ff (@('-ss',$r.in,'-t',$len,'-i',(Join-Path $Takes "$($r.take).mp4"),'-vf',$vf) + $enc + @($seg))
-    $dur = $len / $speed + $hold
   }
+  $dur = Get-Duration $seg
+  $fade = if ($r.fade) { [double]$r.fade } else { 0 }
+  if ($fade -gt 0 -or -not $groups.Count) {
+    $clock -= $fade
+    $groups += [pscustomobject]@{ fade = $fade; segs = @() }
+    if ($cues.Count -and $cues[-1].end -gt $clock) { $cues[-1].end = $clock }  # no two captions at once inside a crossfade
+  }
+  $groups[-1].segs += $seg
   # The same caption on adjacent segments is one cue, so it does not flash.
   if ($r.caption) {
-    if ($cues.Count -and $cues[-1].text -eq $r.caption -and [math]::Abs($cues[-1].end - $clock) -lt 0.01) { $cues[-1].end = $clock + $dur }
+    if ($cues.Count -and $cues[-1].text -eq $r.caption -and $clock - $cues[-1].end -lt 0.01) { $cues[-1].end = $clock + $dur }
     else { $cues += [pscustomobject]@{ start = $clock; end = $clock + $dur; text = $r.caption } }
   }
-  $list += "file '$seg'"
   $clock += $dur
 }
-Write-Text 'list.txt' ($list -join "`n")
+
+# Segments in a group are joined as they are; groups are joined with a crossfade.
+$inputs = @(); $g = 0; $offset = 0.0; $chain = @(); $last = '0:v'
+foreach ($grp in $groups) {
+  $name = "group$g.mp4"
+  Write-Text "group$g.txt" (($grp.segs | ForEach-Object { "file '$_'" }) -join "`n")
+  # Re-encoded, not copied: a copied join of the terminal take and the next segment broke xfade.
+  Invoke-Ff (@('-f','concat','-safe','0','-i',"group$g.txt",'-vf','fps=30') + $enc + @($name))
+  $inputs += @('-i',$name)
+  if ($g -gt 0) {
+    $offset -= $grp.fade
+    $chain += "[$last][$($g):v]xfade=transition=fade:duration=$($grp.fade):offset=$offset[x$g]"
+    $last = "x$g"
+  }
+  $offset += Get-Duration $name
+  $g++
+}
+Invoke-Ff ($inputs + @('-filter_complex',($chain -join ';'),'-map',"[$last]") + $enc + @('joined.mp4'))
+
 $srt = for ($k = 0; $k -lt $cues.Count; $k++) { "$($k + 1)`n$(Format-Srt $cues[$k].start) --> $(Format-Srt $cues[$k].end)`n$($cues[$k].text)`n" }
 Write-Text 'captions.srt' ($srt -join "`n")
-
-$style = 'FontName=Segoe UI,FontSize=13,PrimaryColour=&H00FFFFFF,OutlineColour=&H50000000,BorderStyle=3,Outline=6,Shadow=0,MarginV=18,MarginL=40,MarginR=40'
-Invoke-Ff @('-f','concat','-safe','0','-i','list.txt','-f','lavfi','-i','anullsrc=r=48000:cl=stereo',
+# libass units are 1/288 of the height: size 11 is about 41 px; two lines sit inside the 140 px bar.
+$style = 'FontName=Segoe UI,FontSize=11,Bold=1,PrimaryColour=&H00FFFFFF,BorderStyle=1,Outline=0,Shadow=0,MarginV=9,MarginL=60,MarginR=60'
+Invoke-Ff @('-i','joined.mp4','-f','lavfi','-i','anullsrc=r=48000:cl=stereo',
   '-vf',"subtitles=captions.srt:force_style='$style'",'-r','30','-c:v','libx264','-preset','medium','-crf','18',
   '-pix_fmt','yuv420p','-c:a','aac','-shortest','-movflags','+faststart',(Join-Path $Takes $Out))
-'{0} segments, {1:N1} s ({2})' -f $i, $clock, ([TimeSpan]::FromSeconds($clock).ToString('m\:ss'))
+'{0} segments in {1} groups, {2:N1} s ({3})' -f $i, $groups.Count, $clock, ([TimeSpan]::FromSeconds($clock).ToString('m\:ss'))
