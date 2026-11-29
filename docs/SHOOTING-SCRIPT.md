@@ -197,19 +197,38 @@ Captions only, no voice-over (owner's choice, 2026-11-27). The words are the Cap
 ## The cut
 
 - A script in `scripts/video/` builds the cut from the takes in `demo/video/<date>/`, a list of in and out points per take, and the captions file.
-- `scripts/video/build_cut.ps1` reads `scripts/video/edl.csv`: per segment the take, in and out, speed, hold, crop preset, label and caption. The in and out points were picked from a 20-frame contact sheet of each take with timestamps. Long waits (the panel loading, Rovo thinking) are sped up or cut.
-- ffmpeg draws the title and closing cards, burns in the captions, and puts the labels of `docs/VIDEO.md` on the MCP and bounce shots.
-- Output: 1920×1080, 30 fps, H.264 with a silent audio track, 4:45 or less.
-- Before the owner sees it, one frame per scene is checked at half size: no caption hides panel text, and no email or token is visible.
+- `scripts/video/build_cut.ps1` reads `scripts/video/edl.csv`. Per segment it gives:
+  - the take, in and out, speed and hold;
+  - the full-width strip taken from the take;
+  - a zoom region and the time it is reached;
+  - red boxes on the result lines;
+  - the band's step and whose screen it is;
+  - a crossfade;
+  - the label and the caption.
 
-| Scene | Takes | On-screen label |
+  The points were picked from gridded frames of each take. Long waits (the panel loading, Rovo thinking) are sped up, and each Rovo answer is then held zoomed so it can be read.
+- The frame layout comes from an earlier film of the owner's:
+  - a dark band on top with "Step N of 7" and whose screen it is;
+  - the picture in 1920×884;
+  - a 140 px caption bar below, so a caption never covers the panel;
+  - 0.4 s crossfades at each step change;
+  - a title card, a figure card (37-44%, Jeong et al. 2009), and a closing card.
+
+  The takes have no pointer, so boxes mark results only, never a guessed click target.
+- ffmpeg burns in the captions and puts the labels of `docs/VIDEO.md` on the MCP and bounce shots.
+- Output: 1920×1080, 30 fps, H.264 with a silent audio track, 4:45 or less.
+- Before the owner sees it, a contact sheet of the cut is checked: no caption hides panel text, no email or token is visible, and every zoom and box lands on its line.
+
+| Step in the band | Takes | On-screen label |
 |---|---|---|
-| 1 | T3 (the typing and the refusal, about 10 s), then the title card | |
-| 2 | T1, T1b | |
-| 3 | T3, T5, T6, T6b | |
-| 4 | T2, T7 | |
-| 5 | T8a, T8b, T12, T9, T11 | |
-| 6 | T4, T10, the closing card from T3 | T4: "Same rule check over MCP, with the caller's own Jira permissions". T10: "Demo site history, made for the demo, not a result" |
+| Cards, then "Preview: the read-back" | title, figure, T3 | |
+| 1 Blocked | T1, T1b | |
+| 2 The read-back | T3 | |
+| 3 Clear | T5, T6, T6b | |
+| 4 Workflow validator | T2, T7 | |
+| 5 After the handoff | T8b, T12 | |
+| 6 Rovo drafts, a person confirms | T9, T9b, T11, T11b | |
+| 7 MCP and bounce | T4, T10, then the closing card | T4: "Same rule check over MCP, with the caller's own Jira permissions". T10: "Demo site history, made for the demo, not a result" |
 
 If the film runs long, cut in the order `docs/VIDEO.md` gives.
 
