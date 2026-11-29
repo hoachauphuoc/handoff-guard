@@ -214,10 +214,11 @@ English captions and a voice-over that reads each caption (owner's choice, 2026-
   - 0.4 s crossfades at each step change;
   - a title card, a figure card (37-44%, Jeong et al. 2009), and a closing card.
 
-  The takes have no pointer, so boxes mark results only, never a guessed click target.
+  Boxes mark results only, never a guessed click target.
+- The Chrome takes carry marks of the extension that drove them. `scripts/video/find_labels.py` finds its orange action labels ("Clicking", "Typing", "Finding on page") and writes `label-masks.csv` beside the takes; the build covers each label, for as long as it shows, with the same rectangle from a frame of that take without it (a blur left smears). The extension's own pointer is kept. Its border, which glows into the window edges, is cut off by a 1.035× crop of those takes.
 - ffmpeg burns in the captions and puts the labels of `docs/VIDEO.md` on the MCP and bounce shots.
 - Output: 1920×1080, 30 fps, H.264 with the voice track (AAC), 4:45 or less, and the captions as an English `.en.srt` file beside it.
-- Before the owner sees it, a contact sheet of the cut is checked: no caption hides panel text, no email or token is visible, and every zoom and box lands on its line.
+- Before the owner sees it, the cut is checked at one frame every 0.5 s: no caption hides panel text, no email or token is visible, no extension label or border shows, every zoom and box lands on its line, and no box edge crosses text.
 
 | Step in the band | Takes | On-screen label |
 |---|---|---|
