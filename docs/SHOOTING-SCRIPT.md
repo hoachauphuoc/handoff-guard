@@ -192,7 +192,7 @@ Claude, in window A:
 
 ## Captions
 
-English captions and a voice-over that reads each caption (owner's choice, 2026-11-29; captions only before that). The voice is Windows text-to-speech (Microsoft David), made by the build script; when a line needs longer than its shots, the last shot holds its frame. The words are the Captions column of `docs/VIDEO.md`, word for word: at most two lines on screen at a time, each line on screen for at least 1.5 s.
+English captions and a voice-over that reads each caption (owner's choice, 2026-11-29; captions only before that). The voice is the owner's: one line per caption in `voice\` in the takes folder (`NN.wav`, with the words it says in `NN.txt`), and the build stops when a caption no longer matches the words of its line, so a changed caption is recorded again. Without that folder the build reads the captions with Windows text-to-speech (Microsoft David). When a line needs longer than its shots, the last shot holds its frame. The words are the Captions column of `docs/VIDEO.md`, word for word: at most two lines on screen at a time, each line on screen for at least 1.5 s.
 
 ## The cut
 

@@ -55,9 +55,14 @@ function New-Card([string]$seg, [double]$len, [object[]]$lines) {
 
 $rows = Import-Csv (Join-Path $PSScriptRoot 'edl.csv') -Delimiter '|'
 
-# Voice-over: each caption is read by Windows text-to-speech, word for word. When the voice needs
-# longer than its rows run, the last row of that caption holds its frame for the difference.
+# Voice-over: each caption is read word for word. When the takes folder has a voice\ folder, caption NN
+# is the owner's line voice\NN.wav, and voice\NN.txt holds the words that line says, so a caption
+# changed after the recording stops the build instead of going out with the old words. Without the
+# folder, Windows text-to-speech reads each caption. When the voice needs longer than its rows run,
+# the last row of that caption holds its frame for the difference.
 Add-Type -AssemblyName System.Speech
+$recorded = Join-Path $Takes 'voice'
+$useRecorded = Test-Path $recorded
 function Get-RowLength($r) {
   $len = [double]$r.out - [double]$r.in
   if ($r.take -like 'CARD*') { $len } else { $len / [double]$r.speed + [double]$r.hold }
@@ -68,10 +73,17 @@ for ($k = 0; $k -le $rows.Count; $k++) {
   if ($r -and $r.caption -and $r.caption -eq $prev) { $planned += Get-RowLength $r; $lastRow = $k; continue }
   if ($prev) {
     $wav = 'voice{0:00}.wav' -f $voices.Count
-    $tts = New-Object System.Speech.Synthesis.SpeechSynthesizer
-    $tts.SelectVoice('Microsoft David Desktop')
-    $tts.SetOutputToWaveFile((Join-Path $work $wav), (New-Object System.Speech.AudioFormat.SpeechAudioFormatInfo 48000, 'Sixteen', 'Mono'))
-    $tts.Speak($prev); $tts.Dispose()
+    if ($useRecorded) {
+      $line = Join-Path $recorded ('{0:00}' -f ($voices.Count + 1))
+      $said = if (Test-Path "$line.txt") { [IO.File]::ReadAllText("$line.txt").Trim() } else { '' }
+      if (-not (Test-Path "$line.wav") -or $said -ne $prev) { throw "$line.wav is missing or says other words than the caption: $prev" }
+      Copy-Item "$line.wav" (Join-Path $work $wav) -Force
+    } else {
+      $tts = New-Object System.Speech.Synthesis.SpeechSynthesizer
+      $tts.SelectVoice('Microsoft David Desktop')
+      $tts.SetOutputToWaveFile((Join-Path $work $wav), (New-Object System.Speech.AudioFormat.SpeechAudioFormatInfo 48000, 'Sixteen', 'Mono'))
+      $tts.Speak($prev); $tts.Dispose()
+    }
     $need = (Get-Duration $wav) + 0.8 - $planned  # 0.3 s lead-in and 0.5 s of air after the line
     if ($need -gt 0) { $extra[$lastRow] = $need }
     $voices += $wav
@@ -80,6 +92,9 @@ for ($k = 0; $k -le $rows.Count; $k++) {
     $prev = $r.caption; $lastRow = $k
     $planned = Get-RowLength $r
   } else { $prev = '' }
+}
+if ($useRecorded -and @(Get-ChildItem $recorded -Filter '*.wav').Count -ne $voices.Count) {
+  throw "voice\ holds a different number of lines than there are captions ($($voices.Count))"
 }
 
 $groups = @(); $cues = @(); $clock = 0.0; $i = 0
