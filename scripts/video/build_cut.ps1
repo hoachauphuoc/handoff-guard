@@ -9,7 +9,7 @@
 #   box                x,y,w,h@t1-t2: a red box (take pixels) shown between take seconds t1 and t2
 #   step, who          the band's left and right text
 #   fade               crossfade (seconds) into this row; starts a new group
-#   label, caption     an on-picture label; the caption (word for word from docs/VIDEO.md)
+#   label, caption     an on-picture label (top right); the caption (word for word from docs/VIDEO.md)
 # Holds are frozen frames because gfxcapture writes no frame while a window is idle.
 # Chrome takes (base 112) carry the browser extension's marks. Its action labels are removed beforehand
 # by find_labels.py, which writes a copy of each take to clean\ in the takes folder; that copy is used
@@ -127,7 +127,7 @@ foreach ($r in $rows) {
       $vf += "setpts=(PTS-STARTPTS)/$speed"
       if ($r.label) {
         Write-Text "l$i.txt" $r.label
-        $vf += "drawtext=fontfile='$bold':expansion=none:textfile=l$i.txt:fontsize=34:fontcolor=white:box=1:boxcolor=0x172B4D@0.9:boxborderw=18:x=40:y=40"
+        $vf += "drawtext=fontfile='$bold':expansion=none:textfile=l$i.txt:fontsize=34:fontcolor=white:box=1:boxcolor=0x172B4D@0.9:boxborderw=18:x=w-tw-40:y=40"
       }
       if ($hold -gt 0) { $vf += "tpad=stop_mode=clone:stop_duration=$hold" }
       $vf += "pad=1920:1080:0:56:color=$bg"
