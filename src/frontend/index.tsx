@@ -688,12 +688,12 @@ const App = () => {
         <Text>{`Marked decisions could not be read: ${markedError.includes("Allow access") ? CONSENT_TEXT : markedError}`}</Text>
       )}
       {everything && marked !== null && marked.notInLedger.length > 0 && (
-        <SectionMessage appearance="information" title="Marked decisions not in the ledger">
+        <SectionMessage appearance="information" title="Marked decisions not recorded yet">
           <Stack space="space.050">
             <Text>
               {`${count(marked.notInLedger.length, "decision")} marked as decided in this work item ${
                 marked.notInLedger.length === 1 ? "is" : "are"
-              } not in the ledger, so ${marked.notInLedger.length === 1 ? "it binds" : "they bind"} nothing yet:`}
+              } not on the Decisions page, so ${marked.notInLedger.length === 1 ? "it binds" : "they bind"} nothing yet:`}
             </Text>
             {marked.notInLedger.slice(0, 5).map((m, i) => (
               <Text key={i}>{`• "${m.text}" (${m.from})`}</Text>

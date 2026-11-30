@@ -153,7 +153,7 @@ End check: the people (or "returned nothing"), the note that no rule checks them
 Rovo's words change from run to run; the counts come from code. Start a new chat for each try.
 
 **T11. Scene 5 (d), "Find decisions with Rovo". Window A.**
-1. On MOBL-53, in the panel, "Show everything". Under "Marked decisions not in the ledger", click "Find decisions with Rovo".
+1. On MOBL-53, in the panel, "Show everything". Under "Marked decisions not recorded yet", click "Find decisions with Rovo".
 2. Wait for the agent's answer that the proposals are stored.
 3. Reload the panel and click "Show everything". Hold 4 s on "Proposed by Rovo (not binding until you confirm)": each proposal's title, its evidence quoted from the description, the count of open work items it would contradict, "Confirm" and "Dismiss". Do not click Confirm.
 4. After the take, click "Dismiss" on each proposal.
