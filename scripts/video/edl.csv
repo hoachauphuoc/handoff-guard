@@ -2,7 +2,7 @@ take|in|out|speed|hold|base|zoom|box|step|who|fade|label|caption
 CARD_TITLE|0|5|1|0||||||||Handoff Guard: the read-back gate for Jira handoffs.
 CARD_FIGURE|0|6|1|0||||||0.4||In two large open-source projects, 37-44% of bug reports were reassigned, and reassigned reports took longer to fix.
 T03a|15|21|1|0|112|360,370,1200@-||Preview: the read-back|Receiver's screen|0.4||The team decided this ships by the end of 2026. The person taking it over says January.
-T03a|21|27|1|1|112|360,370,1200@-||Preview: the read-back|Receiver's screen|||Handoff Guard refuses that read-back, in plain code, before the work changes hands.
+T03a|21|27|1|1|112|360,370,1200@-||Preview: the read-back|Receiver's screen|||Handoff Guard refuses that read-back, in plain code, before the work moves on.
 T01|17|25|1|0|148|280,560,1000@19.5|300,630,980,250@21-25|Step 1 of 7: Blocked|Sender's screen|0.4||Rules decide the verdict, in plain code. This handoff is Blocked.
 T01|43.7|48.4|1|3|148|275,540,1000@-||Step 1 of 7: Blocked|Sender's screen|||Every finding becomes one action with an owner: the sender, the receiver or the decision owner.
 T01|33.6|35.3|1|4|148|275,250,990@-||Step 1 of 7: Blocked|Sender's screen|||It also works out the smallest edits that would stop the contradictions. It suggests. A person edits.
