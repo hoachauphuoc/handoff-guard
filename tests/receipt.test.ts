@@ -40,12 +40,12 @@ describe("checkReceipt", () => {
     expect(checkReceipt({ ...good, "ship:0": "2026-12-31", "legal:0": " Yes " }, binding)).toEqual([]);
   });
   it("refuses a later date with both dates in the reason", () => {
-    expect(checkReceipt({ ...good, "ship:0": "2027-01-15" }, binding)).toEqual(['Your receipt gives 2027-01-15, later than 2026-12-31, the latest date "ship" allows.']);
+    expect(checkReceipt({ ...good, "ship:0": "2027-01-15" }, binding)).toEqual(['Your answer gives 2027-01-15, later than 2026-12-31, the latest date "ship" allows.']);
   });
   it("refuses a missing answer, a date that is not a date, and a no", () => {
     expect(checkReceipt({}, binding)).toHaveLength(4);
     expect(checkReceipt({ ...good, "ship:0": "next week" }, binding)[0]).toContain("YYYY-MM-DD");
-    expect(checkReceipt({ ...good, "legal:0": "no" }, binding)[0]).toContain('"legal" is not met');
+    expect(checkReceipt({ ...good, "legal:0": "no" }, binding)[0]).toContain('"legal" is not met: your answer does not confirm');
     expect(checkReceipt({ ...good, "billing:0": "maybe" }, binding)).toHaveLength(1);
   });
 });

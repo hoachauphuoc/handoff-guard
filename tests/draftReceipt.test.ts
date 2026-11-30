@@ -47,7 +47,7 @@ describe("draft-receipt", () => {
   it("refuses a date past the limit with the code's reason and saves nothing", async () => {
     const { out, drafts } = await call(JSON.stringify({ "d1:0": "2027-01-15" }));
     expect(out).toMatchObject({ ok: true, saved: false });
-    if (out.ok) expect(out.problems).toEqual(['Your receipt gives 2027-01-15, later than 2026-12-31, the latest date "Work ships by the end of 2026" allows.']);
+    if (out.ok) expect(out.problems).toEqual(['Your answer gives 2027-01-15, later than 2026-12-31, the latest date "Work ships by the end of 2026" allows.']);
     expect(drafts).toEqual([]);
   });
 

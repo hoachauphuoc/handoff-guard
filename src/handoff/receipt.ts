@@ -51,9 +51,9 @@ export function checkReceipt(receipt: Receipt, binding: Decision[]): string[] {
     if (s.kind === "date") {
       if (!isIsoDate(answer)) return [`The date for "${s.title}" must be a real calendar date written YYYY-MM-DD.`];
       // An unreadable limit is the decision's fault and already a finding of the rule check; it is not held against the receiver.
-      return isIsoDate(s.limit) && answer > s.limit ? [`Your receipt gives ${answer}, later than ${s.limit}, the latest date "${s.title}" allows.`] : [];
+      return isIsoDate(s.limit) && answer > s.limit ? [`Your answer gives ${answer}, later than ${s.limit}, the latest date "${s.title}" allows.`] : [];
     }
-    return norm(answer) === "yes" ? [] : [`"${s.title}" is not met: the receipt does not confirm "${s.ask}"`];
+    return norm(answer) === "yes" ? [] : [`"${s.title}" is not met: your answer does not confirm "${s.ask}"`];
   });
 }
 
