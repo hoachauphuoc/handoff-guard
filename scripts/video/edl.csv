@@ -22,7 +22,7 @@ T12|22|33.7|1|1|112|360,300,1200@28|370,328,1150,290@29-33.7|Step 5 of 7: After 
 T09|5|22|3|0|148|910,260,1000@-||Step 6 of 7: Rovo drafts, a person confirms|Project administrator|0.4||A team rule can be any Jira filter. Rovo writes the filter, and code counts what it would block.
 T09|50|62|3|3|148|910,260,1000@-||Step 6 of 7: Rovo drafts, a person confirms|Project administrator|||A team rule can be any Jira filter. Rovo writes the filter, and code counts what it would block.
 T09b|3.5|8.7|1|1|148|280,560,1000@5|296,604,960,150@6-8.7|Step 6 of 7: Rovo drafts, a person confirms|Project administrator|||Nothing is in force until an administrator confirms it.
-T11|6|12|1|0|148|274,486,1000@-|280,586,988,198@6-12|Step 6 of 7: Rovo drafts, a person confirms|Project administrator|||Decisions are often buried in a description.
+T11|6.4|12|1|0|148|274,486,1000@-|280,586,988,198@6.4-12|Step 6 of 7: Rovo drafts, a person confirms|Project administrator|||Decisions are often buried in a description.
 T11|12|24|8|0|148|||Step 6 of 7: Rovo drafts, a person confirms|Project administrator|||The Rovo agent proposes them, with the source quoted.
 T11|24|36|4|0|148|910,300,1000@-||Step 6 of 7: Rovo drafts, a person confirms|Project administrator|||The Rovo agent proposes them, with the source quoted.
 T11|36|42|1|1|148|910,300,1000@-||Step 6 of 7: Rovo drafts, a person confirms|Project administrator|||The Rovo agent proposes them, with the source quoted.
