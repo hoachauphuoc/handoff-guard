@@ -177,14 +177,16 @@ Write-Text 'captions.srt' ($srt -join "`n")
 Copy-Item 'captions.srt' (Join-Path $Takes ([IO.Path]::ChangeExtension($Out, '.en.srt'))) -Force
 if ($voices.Count -ne $cues.Count) { throw "voice lines ($($voices.Count)) and captions ($($cues.Count)) differ" }
 
-# Each voice line starts 0.3 s after its caption appears.
+# Each voice line starts 0.3 s after its caption appears. The raw voice is about -20 LUFS, and video
+# hosts turn loud audio down to about -14 but never turn quiet audio up, so the mix is brought to
+# -16 LUFS with true peaks under -1.5 dB.
 $audio = @(); $mix = @()
 for ($k = 0; $k -lt $cues.Count; $k++) {
   $audio += @('-i', $voices[$k])
   $ms = [math]::Round(($cues[$k].start + 0.3) * 1000)
   $mix += "[$($k + 1):a]adelay=$($ms)[v$k]"
 }
-$mix += (($(for ($k = 0; $k -lt $cues.Count; $k++) { "[v$k]" }) -join '') + "amix=inputs=$($cues.Count):normalize=0,apad,aformat=channel_layouts=stereo[aout]")
+$mix += (($(for ($k = 0; $k -lt $cues.Count; $k++) { "[v$k]" }) -join '') + "amix=inputs=$($cues.Count):normalize=0,aformat=channel_layouts=stereo,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,apad[aout]")
 # libass units are 1/288 of the height: size 11 is about 41 px; two lines sit inside the 140 px bar.
 $style = 'FontName=Segoe UI,FontSize=11,Bold=1,PrimaryColour=&H00FFFFFF,BorderStyle=1,Outline=0,Shadow=0,MarginV=9,MarginL=60,MarginR=60'
 Invoke-Ff (@('-i','joined.mp4') + $audio + @('-filter_complex',
