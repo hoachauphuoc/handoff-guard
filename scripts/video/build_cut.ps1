@@ -84,7 +84,10 @@ for ($k = 0; $k -le $rows.Count; $k++) {
       $tts.SetOutputToWaveFile((Join-Path $work $wav), (New-Object System.Speech.AudioFormat.SpeechAudioFormatInfo 48000, 'Sixteen', 'Mono'))
       $tts.Speak($prev); $tts.Dispose()
     }
-    $need = (Get-Duration $wav) + 0.8 - $planned  # 0.3 s lead-in and 0.5 s of air after the line
+    # 0.3 s lead-in and 0.5 s of air after the line. A crossfade into the next row ends the caption
+    # that much sooner, so it is added too.
+    $fadeAfter = if ($r -and $r.fade) { [double]$r.fade } else { 0 }
+    $need = (Get-Duration $wav) + 0.8 + $fadeAfter - $planned
     if ($need -gt 0) { $extra[$lastRow] = $need }
     $voices += $wav
   }
