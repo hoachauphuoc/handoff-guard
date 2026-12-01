@@ -123,6 +123,16 @@ Left, each stated where a reader meets it: a Jira filter is answered on the stor
 
 The same reviewer checked the answers at 0ea60c4, again from the code, the docs and CI, not on a site. They confirmed the save-count fix for the rule switches and the activity list and the caller fix for outside MCP calls, found no serious new problem for the contest entry, and asked for one more test: T09 by a caller who is not a project administrator. It was run the same day (T09 above). Still open: T10, a recovery drill with an operations team, and the limits listed under the follow-up review.
 
+## Demo review (Rev. 05), 2026-12-01
+
+The same reviewer watched the demo video draft (v10, frames every 5 s, captions against what the screen shows; not the sound, not a site, not the code). Their reading: the demo explains the main flow, keeps the rule verdict apart from the model's words, and labels the demo history as made for the demo; the 37-44% figure matches its source (Jeong, Kim and Zimmermann, 2009) as the video scopes it. They asked for three fixes before the video is published:
+
+- MOBL-53 is Clear at about 01:56 and Blocked again in the validator refusal and the MCP example. The cut now labels those shots "Before the fix: Blocked (shown for comparison)" and "Before the fix: Blocked, over MCP ...", the allowed transition "After the fix and the read-back: allowed", and step 3 reads "Fix, read back, Clear".
+- One Rovo answer said both "Nothing was saved." (the check) and "Stored as a draft." (the draft that followed). The check's reply now says "This check changed nothing; a draft is stored only when you ask for one." (43cff69, on production; seen over MCP on MOBL). The Rovo take (T09) is filmed again on 2026-12-15, with T06b, T11 and T12, which still show older panel words.
+- Their copy was 910 × 512; the cut is 1920 × 1080, so the file itself goes to reviewers, not a copy re-encoded by a chat app.
+
+Not taken: a QR code or short link on the closing card (viewers come from the Devpost entry, where the install link is). The figure card now names Mozilla and Eclipse. Unchanged by the video, as they say: T09 beyond the one MCP example, T10, and the Marketplace items of their Rev. 04.
+
 ## Not tried
 
 - Three or more people on one work item (two accounts only).
