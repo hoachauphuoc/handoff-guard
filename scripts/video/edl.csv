@@ -9,14 +9,14 @@ T01|33.6|35.3|1|4|148|275,250,990@-||Step 1 of 7: Blocked|Sender's screen|||It a
 T01b|8|16.5|1|1|148|280,560,1000@10.5|290,574,360,106@14.6-16.5;290,790,360,106@14.6-16.5|Step 1 of 7: Blocked|Project administrator|||Decisions live in the project, each with its source. These two bind MOBL-53.
 T03a|24|31|1|0|112|360,370,1200@-|372,396,1144,196@26.5-31|Step 2 of 7: The read-back|Receiver's screen|0.4||Now the receiver reads the handoff back. January contradicts the decision, so plain code refuses it and gives the reason.
 T03a|31|40|1|1|112|360,370,1200@-|430,536,980,40@32.5-40|Step 2 of 7: The read-back|Receiver's screen|||The sentence next to it is written by a model, through Forge LLMs, and the panel says so. The model does not decide: it only helps the receiver write a better read-back.
-T05|16.5|24.4|1|1|148|280,560,1000@19|300,630,980,165@20-24.4|Step 3 of 7: Clear|Sender's screen|0.4||The sender fixes the item: due date December 15, 2026, legacy billing component removed. Now only the read-back is missing.
-T06|43|57|2|0|112|340,330,1200@46||Step 3 of 7: Clear|Receiver's screen|||The receiver's new read-back agrees with every decision, so it is accepted.
-T06|57|68|1|1|112|360,200,1200@62|392,256,1128,76@64-68|Step 3 of 7: Clear|Receiver's screen|||The verdict is Clear: nothing is missing, and the receiver has confirmed every decision.
-T06b|8|34|2|1|112|340,300,1200@9|368,612,1146,104@12.5-26.7|Step 3 of 7: Clear|Receiver's screen|||The receiver can also answer each decision on its own. The same check refuses a date after the limit and accepts one within it.
-T02|4|20|2|0|148|920,150,1000@6||Step 4 of 7: Workflow validator|Sender's screen|0.4||A workflow validator enforces the check. A blocked handoff cannot move the work item.
-T02|20|29.5|2|4|148|0,560,1000@24|40,830,400,150@25-29.5|Step 4 of 7: Workflow validator|Sender's screen|||A workflow validator enforces the check. A blocked handoff cannot move the work item.
-T07|14|23.5|2|0|148|920,150,1000@-||Step 4 of 7: Workflow validator|Sender's screen|||A clear one goes through.
-T07|23.5|27.5|1|1|148|920,150,1000@-|1330,256,190,44@23.5-27.5|Step 4 of 7: Workflow validator|Sender's screen|||A clear one goes through.
+T05|16.5|24.4|1|1|148|280,560,1000@19|300,630,980,165@20-24.4|Step 3 of 7: Fix, read back, Clear|Sender's screen|0.4||The sender fixes the item: due date December 15, 2026, legacy billing component removed. Now only the read-back is missing.
+T06|43|57|2|0|112|340,330,1200@46||Step 3 of 7: Fix, read back, Clear|Receiver's screen|||The receiver's new read-back agrees with every decision, so it is accepted.
+T06|57|68|1|1|112|360,200,1200@62|392,256,1128,76@64-68|Step 3 of 7: Fix, read back, Clear|Receiver's screen|||The verdict is Clear: nothing is missing, and the receiver has confirmed every decision.
+T06b|8|34|2|1|112|340,300,1200@9|368,612,1146,104@12.5-26.7|Step 3 of 7: Fix, read back, Clear|Receiver's screen|||The receiver can also answer each decision on its own. The same check refuses a date after the limit and accepts one within it.
+T02|4|20|2|0|148|920,150,1000@6||Step 4 of 7: Workflow validator|Sender's screen|0.4|Before the fix: Blocked (shown for comparison)|A workflow validator enforces the check. A blocked handoff cannot move the work item.
+T02|20|29.5|2|4|148|0,560,1000@24|40,830,400,150@25-29.5|Step 4 of 7: Workflow validator|Sender's screen||Before the fix: Blocked (shown for comparison)|A workflow validator enforces the check. A blocked handoff cannot move the work item.
+T07|14|23.5|2|0|148|920,150,1000@-||Step 4 of 7: Workflow validator|Sender's screen||After the fix and the read-back: allowed|A clear one goes through.
+T07|23.5|27.5|1|1|148|920,150,1000@-|1330,256,190,44@23.5-27.5|Step 4 of 7: Workflow validator|Sender's screen||After the fix and the read-back: allowed|A clear one goes through.
 T08b|24|36.8|1|1|112|360,380,1200@28|390,700,1136,54@30-34.3;390,702,880,40@34.4-36.8|Step 5 of 7: After the handoff|Receiver's screen|0.4||If the due date, or any field a decision checks, changes after the receiver agreed, the acknowledgement goes stale and the receiver reads back again.
 T12|22|33.7|1|1|112|360,300,1200@28|370,328,1150,290@29-33.7|Step 5 of 7: After the handoff|Receiver's screen|||Teamwork Graph shows who is connected to the work item, so the receiver knows whom to ask. It is advice only; no rule reads it.
 T09|5|22|3|0|148|910,260,1000@-||Step 6 of 7: Rovo drafts, a person confirms|Project administrator|0.4||A team rule can be any Jira filter. Rovo writes the filter, and code counts what it would block.
@@ -27,6 +27,6 @@ T11|12|24|8|0|148|||Step 6 of 7: Rovo drafts, a person confirms|Project administ
 T11|24|36|4|0|148|910,300,1000@-||Step 6 of 7: Rovo drafts, a person confirms|Project administrator|||The Rovo agent proposes them, with the source quoted.
 T11|36|42|1|1|148|910,300,1000@-||Step 6 of 7: Rovo drafts, a person confirms|Project administrator|||The Rovo agent proposes them, with the source quoted.
 T11b|18|25.4|1|1|148|280,320,1000@-|290,400,976,290@18-25.4|Step 6 of 7: Rovo drafts, a person confirms|Project administrator|||Nothing binds until an administrator confirms it.
-T04|12|36|3.5|3|0|0,0,1240@24|8,222,1170,184@30-36|Step 7 of 7: MCP and bounce|MCP client (terminal)|0.4|Same rule check over MCP, with the caller's own Jira permissions|The same check is available to any MCP client, and it runs with the caller's permissions.
+T04|12|36|3.5|3|0|0,0,1240@24|8,222,1170,184@30-36|Step 7 of 7: MCP and bounce|MCP client (terminal)|0.4|Before the fix: Blocked, over MCP with the caller's own Jira permissions|The same check is available to any MCP client, and it runs with the caller's permissions.
 T10|8|19.6|1|2|148|280,450,1000@14|290,678,782,34@16-19.6|Step 7 of 7: MCP and bounce|Sender's screen||Demo site history, made for the demo, not a result|A handoff that comes back costs time. This report lists Clear handoffs that came back within 7 days, and counts what they lacked.
 CARD_CLOSE|0|15|1|0||||||0.4||The receiver said January. The team had decided the end of 2026. Code said no. Rules decide. Models explain.

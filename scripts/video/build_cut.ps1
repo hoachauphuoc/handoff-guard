@@ -116,7 +116,7 @@ foreach ($r in $rows) {
     'CARD_FIGURE' { New-Card $seg $len @(
         @('37-44%', $bold, 150, 'white', 'h/2-230'),
         @("of bug reports were reassigned in two large open-source projects,`nand reassigned reports took longer to fix.", $font, 44, 'white', 'h/2-20'),
-        @('Jeong et al., 2009', $font, 32, '0xCBD5E1', 'h/2+120')) }
+        @('Jeong et al., 2009 (Mozilla and Eclipse)', $font, 32, '0xCBD5E1', 'h/2+120')) }
     'CARD_CLOSE' { New-Card $seg $len @(
         @('Rules decide. Models explain.', $bold, 96, 'white', 'h/2-240'),
         @(('Rovo agent', 'Forge LLMs', 'Jira workflow validator', 'Rovo MCP server', 'Teamwork Graph' -join "  $([char]0xB7)  "), $font, 38, '0xFACC15', 'h/2-80'),
