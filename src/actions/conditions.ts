@@ -92,7 +92,7 @@ export async function runCheckCondition(payload: unknown, deps: ConditionDeps): 
         ? `${inForce.length} condition${inForce.length === 1 ? "" : "s"} in force, counted over ${scope}.`
         : checked.counts === null
           ? `Jira cannot run this filter: ${errors.join(" ")} No work items were counted.`
-          : `Of ${scope}: ${checked.counts.matching} match ${jql}, ${checked.counts.notMatching} do not, ${checked.counts.unanswered} Jira did not answer for.${checked.alreadyInForce ? ` An equal condition is already in force: "${checked.alreadyInForce}".` : ""} Nothing was saved.`;
+          : `Of ${scope}: ${checked.counts.matching} match ${jql}, ${checked.counts.notMatching} do not, ${checked.counts.unanswered} Jira did not answer for.${checked.alreadyInForce ? ` An equal condition is already in force: "${checked.alreadyInForce}".` : ""} This check changed nothing; a draft is stored only when you ask for one.`;
     return { schema, ok: true, source: "rules", projectKey, scanned: n, capped: open.capped, inForce, checked, quote };
   } catch (e) {
     return crash(schema, e);

@@ -74,7 +74,9 @@ describe("check-condition", () => {
     const r = await runCheckCondition({ projectKey: "OPS", jql: "status = Review" }, fake().deps);
     if (!r.ok) throw new Error(r.error.message);
     expect(r.checked).toEqual({ jql: "status = Review", errors: [], counts: { matching: 1, notMatching: 1, unanswered: 1, notMatchingKeys: ["OPS-2"] }, alreadyInForce: null });
-    expect(r.quote).toContain("Nothing was saved.");
+    // The same Rovo answer can go on to store a draft, so the check says only that it changed nothing.
+    expect(r.quote).toContain("This check changed nothing; a draft is stored only when you ask for one.");
+    expect(r.quote).not.toContain("Nothing was saved.");
     const same = await runCheckCondition({ projectKey: "OPS", jql: "priority = Highest" }, fake().deps);
     expect(same.ok && same.checked?.alreadyInForce).toBe(inForce.title);
     expect(same.ok && same.quote).toContain(`An equal condition is already in force: "${inForce.title}".`);
