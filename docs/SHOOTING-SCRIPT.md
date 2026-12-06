@@ -62,7 +62,7 @@ The same five steps are the reset for a retake.
 
 ## How a take is filmed
 
-- The capture of the take's window starts in the background, in the same message as the browser actions: ffmpeg `gfxcapture` by window handle, cursor off, 30 fps, H.264 to `demo/video/<date>/<take>.mp4`. `gfxcapture` gives a frame only when the window changes, so an idle page never reaches a fixed length: the take is written as fragmented mp4 and ended by stopping ffmpeg, and the last fragment is lost (the end frame is read 2-3 s before the end). Each take starts and ends with a hover or scroll to force a frame. Idle time is missing from the take, so holds are frozen frames in the cut. `demo/` is git-ignored and never pushed. If `gfxcapture` fails in the test, `ddagrab` of that window's monitor is used instead.
+- The capture of the take's window starts in the background, in the same message as the browser actions: ffmpeg `gfxcapture` by window handle, cursor off, 30 fps, H.264 to `demo/video/<date>/<take>.mp4`. `gfxcapture` gives a frame only when the window changes, so an idle page never reaches a fixed length: the take is written as fragmented mp4 and ended by stopping ffmpeg, and the last fragment is lost (the end frame is read 2-3 s before the end). Each take starts and ends with a hover or scroll to force a frame. Idle time is missing from the take, so holds are frozen frames in the cut. `demo/` is git-ignored and never pushed. If `gfxcapture` fails in the test, `ddagrab` of that window's monitor is used instead. On 2026-12-07 `gfxcapture` gave no frames at all, so T8c and T9 were taken that way: the window brought to the front, `ddagrab` of the primary monitor with the pointer off, cropped to the window, and `-g 15` so a fragment closes every half second.
 - The actions open with a 2-second wait, so the take starts after the capture does. A "hold" is a wait.
 - Claude finds what it clicks by its text on the page, not from screenshots, and checks the end of each take the same way.
 - A take whose end check fails is reset and filmed again, at most twice. After that it is skipped and reported.
@@ -132,6 +132,7 @@ End check: the status is Architecture Review. For another try, move it back to T
 **T8a and T8b. Scene 5 (a), drift. Window A, then B.**
 1. T8a, window A: change the due date of MOBL-53 from 2026-12-15 to 2026-12-20.
 2. T8b, window B: reload MOBL-53 and open the panel. Hold 4 s, and click nothing.
+3. T8c, window B, right after: type `Work ships by the end of 2026: I will ship by 20 December 2026. Stop using the legacy billing component: understood, it stays removed.` in the read-back box, click "Acknowledge again with a new read-back", and hold 4 s on Clear.
 
 End check (B): "Changed since you acknowledged: due date moved from 2026-12-15 to 2026-12-20.", the finding that "Work ships by the end of 2026" needs to be acknowledged again, and the button "Acknowledge again with a new read-back".
 
@@ -143,12 +144,10 @@ End check: the people (or "returned nothing"), the note that no rule checks them
 
 **T9. Scene 5 (c), Rovo for an administrator. Window A.**
 1. The picker shows two identical "Handoff Guard" agents, so the chat is opened from the production panel: "Show everything", "Show handoff brief and Rovo tools", "Explain with Rovo". The edit cuts the first answer.
-2. Type: `Would the filter prioritee = Highest work as a rule in MOBL?`
-3. Wait for Jira's own error, quoted, and an offer of `priority = Highest`.
-4. Type: `Yes, check priority = Highest and draft it as a rule called "Only Highest priority goes to review".`
-5. Wait for the counts code returned (open work items that match and that do not, and the keys that would turn Blocked), and for the answer that the draft is stored and not in force until it is confirmed on the Decisions page.
-6. In the project sidebar, open Decisions. Under "Drafted with Rovo (not in force)": the filter, the count and the buttons "Confirm" and "Discard". Hold 3 s. Do not click Confirm.
-7. After the take, click "Discard".
+2. Type, in plain words with no filter written out: `Only Highest priority work should go to review in MOBL. Write that as a filter, check what it would block, and draft it as a rule called "Only Highest priority goes to review".`
+3. Wait for the counts code returned (open work items that match and that do not, and the keys that would turn Blocked), and for the answer that the draft is stored and not in force until it is confirmed on the Decisions page.
+4. In the project sidebar, open Decisions. Under "Drafted with Rovo (not in force)": the filter, the count and the buttons "Confirm" and "Discard". Hold 3 s. Do not click Confirm.
+5. After the take, click "Discard".
 
 Rovo's words change from run to run; the counts come from code. Start a new chat for each try.
 
