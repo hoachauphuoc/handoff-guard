@@ -10,6 +10,8 @@
 #   step, who          the band's left and right text
 #   fade               crossfade (seconds) into this row; starts a new group
 #   label, caption     an on-picture label (top right); the caption (word for word from docs/VIDEO.md)
+#   pair               take@t@x,y,w,h@tag: a still of the other person's screen (that region of the take
+#                      at t) beside this row, which then shrinks to two thirds with a red border
 # Holds are frozen frames because gfxcapture writes no frame while a window is idle.
 # Chrome takes (base 112) carry the browser extension's marks. Its action labels are removed beforehand
 # by find_labels.py, which writes a copy of each take to clean\ in the takes folder; that copy is used
@@ -143,6 +145,25 @@ foreach ($r in $rows) {
       }
       if ($base -eq 112) { $vf += 'crop=1856:854:32:15,scale=1920:884' }
       $vf += "setpts=(PTS-STARTPTS)/$speed"
+      $inputs = @('-ss',$in,'-t',$len,'-i',$takeFile)
+      if ($r.pair) {
+        # Two people's screens: the take of the person acting, large with a red border, and a still of
+        # the other person's screen, small, each with its tag. The takes were filmed one after the
+        # other, so the small one is always a still and its tag says when it was taken.
+        $pTake, $pAt, $pGeo, $pTag = $r.pair -split '@'
+        $pFile = Join-Path $Takes "clean\$pTake.mp4"
+        if (-not (Test-Path $pFile)) { $pFile = Join-Path $Takes "$pTake.mp4" }
+        $px, $py, $pw, $ph = $pGeo -split ','
+        Invoke-Ff @('-ss',$pAt,'-i',$pFile,'-frames:v','1','-vf',"scale=1920:-2,crop=$($pw):$($ph):$($px):$py","p$i.png")
+        Write-Text "pb$i.txt" $r.who; Write-Text "ps$i.txt" $pTag
+        $vf += 'scale=1280:-2', "pad=1920:884:24:150:color=$bg", 'drawbox=x=18:y=144:w=1292:h=602:color=0xEF4444:t=6'
+        $vf[0] = "[0:v]$($vf[0])"
+        $vf[-1] += '[m];[1:v]scale=568:-2,setsar=1[s];[m][s]overlay=1328:150:shortest=1'
+        $vf += "drawbox=x=1326:y=148:w=572:h=$([math]::Round(568 * [double]$ph / [double]$pw) + 4):color=0x64748B:t=2"
+        $vf += Get-Text "pb$i.txt" $bold 30 'white' '100' '24'
+        $vf += Get-Text "ps$i.txt" $font 26 '0xCBD5E1' '104' '1328'
+        $inputs += @('-loop','1','-i',"p$i.png")
+      }
       if ($r.label) {
         Write-Text "l$i.txt" $r.label
         $vf += "drawtext=fontfile='$bold':expansion=none:textfile=l$i.txt:fontsize=34:fontcolor=white:box=1:boxcolor=0x172B4D@0.9:boxborderw=18:x=w-tw-40:y=40"
@@ -152,7 +173,8 @@ foreach ($r in $rows) {
       Write-Text "s$i.txt" $r.step; Write-Text "w$i.txt" $r.who
       $vf += Get-Text "s$i.txt" $bold 30 '0xFACC15' '12' '28'
       $vf += Get-Text "w$i.txt" $font 28 '0xCBD5E1' '13' 'w-tw-28'
-      Invoke-Ff (@('-ss',$in,'-t',$len,'-i',$takeFile,'-vf',($vf -join ',')) + $enc + @($seg))
+      $graph = if ($r.pair) { @('-filter_complex',($vf -join ',')) } else { @('-vf',($vf -join ',')) }
+      Invoke-Ff ($inputs + $graph + $enc + @($seg))
     }
   }
   $dur = Get-Duration $seg
