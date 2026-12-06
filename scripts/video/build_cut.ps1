@@ -203,7 +203,8 @@ foreach ($grp in $groups) {
   $inputs += @('-i',$name)
   if ($g -gt 0) {
     $offset -= $grp.fade
-    $chain += "[$last][$($g):v]xfade=transition=fade:duration=$($grp.fade):offset=$offset[x$g]"
+    # The picture fades; the 56 px band switches at the midpoint, so two steps never print over each other.
+    $chain += "[$last][$($g):v]xfade=transition=custom:expr='if(lt(Y,56),if(gt(P,0.5),A,B),A*P+B*(1-P))':duration=$($grp.fade):offset=$offset[x$g]"
     $last = "x$g"
   }
   $offset += Get-Duration $name
