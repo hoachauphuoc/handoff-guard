@@ -1,5 +1,5 @@
 take|in|out|speed|hold|base|zoom|box|step|who|fade|label|caption|pair
-CARD_TITLE|0|5|1|0||||||||Handoff Guard: the read-back gate for Jira handoffs.
+CARD_TITLE|0|3.6|1|0||||||||Handoff Guard: the read-back gate for Jira handoffs.
 CARD_FIGURE|0|6|1|0||||||0.4||In two large open-source projects, 37-44% of bug reports were reassigned, and reassigned reports took longer to fix.
 T03a|15|21|1|0|112|335,370,1200@-||Preview: the read-back|Receiver's screen|0.4||The team decided this ships by the end of 2026. The person taking it over says January.
 T03a|22|27|1|1|112|335,370,1200@-||Preview: the read-back|Receiver's screen|||Handoff Guard refuses that read-back, in plain code, before the work moves on.
@@ -28,6 +28,6 @@ T11|12.2|24|8|0|90|||Step 6 of 7: Rovo drafts, a person confirms|Project adminis
 T11|24|30|4|0|90|1030,242,890@-||Step 6 of 7: Rovo drafts, a person confirms|Project administrator|||The Rovo agent proposes them, with the source quoted.
 T11|30|36|1|1|90|1030,242,890@-|1530,380,350,168@30-36|Step 6 of 7: Rovo drafts, a person confirms|Project administrator|||The Rovo agent proposes them, with the source quoted.
 T11b|5.2|7.6|1|6|90|280,440,1000@-|295,564,964,257@5.2-7.6|Step 6 of 7: Rovo drafts, a person confirms|Project administrator|||Nothing binds until an administrator confirms it.
-T04|12|36|3.5|3|0|0,0,1240@24|8,222,1170,184@30-36|Step 7 of 7: MCP and bounce|MCP client (terminal)|0.4|Before the fix: Blocked, over MCP with the caller's own Jira permissions|The same check is available to any MCP client, and it runs with the caller's permissions.
+T04|12|36|3.5|3|0|0,90,1180@-|8,222,1170,184@30-36|Step 7 of 7: MCP and bounce|MCP client (terminal)|0.4|Before the fix: Blocked, over MCP with the caller's own Jira permissions|The same check is available to any MCP client, and it runs with the caller's permissions.
 T10|8|19.6|1|2|148|260,480,1100@-|290,678,782,34@16-19.6|Step 7 of 7: MCP and bounce|Sender's screen||History of earlier demo runs on this site, not a result|A handoff that comes back costs time. This report lists Clear handoffs that came back within 7 days, and counts what they lacked.
 CARD_CLOSE|0|15|1|0||||||0.4||The receiver said January. The team had decided the end of 2026. Code said no. Rules decide. Models explain.
