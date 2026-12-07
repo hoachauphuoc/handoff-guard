@@ -38,6 +38,20 @@ Each fix is its own commit, checked with `scripts/check.ps1` and deployed to dev
 - The validator on the shared MOBL/TD workflow belongs to the development install (its refusal used the development handoff record). A tester's own site uses their own install, so this affects only filming with production on this site.
 - The development Decisions page shows "Launch work needs legal review" twice: a site-wide label decision left from an older version and this project's sample. A fresh install does not have the old one.
 
+## Since this run
+
+The record above is left as it was on 2026-11-14. What changed after it:
+
+- Rovo test 7 passed on 2026-11-16, production 3.36.0: three proposals saved, three listed, and the answer said they bind nothing until confirmed (`docs/ROVO-TESTS.md`).
+- The production validator was later seen on MOBL's "Architecture Review" transition, refusing MOBL-53 and letting a Clear MOBL-58 through (`docs/READINESS.md`, smoke rows 11 and 11b). The video's validator shots use it.
+- The second "Launch work needs legal review" was on the production install too: an old sample decision whose label carried no project. It was retired there on 2026-12-07.
+- Each item under "Not testable here" was tried later:
+  - Clear, with the read-back given by a second account, and that account as a person who is not a project administrator: 2026-11-17 (`docs/PROGRESS.md`, `docs/READINESS.md`).
+  - A site without Rovo: 2026-11-17; "Explain with Rovo" says Rovo is not available there, and the verdict still comes from the rule check.
+  - MCP from an external client: 2026-11-18 (`docs/READINESS.md`, T09).
+  - An install from the install link on a site that did not have the app: the owner's second site, 2026-11-13, the day before this run (`docs/PROGRESS.md`).
+  - A stale acknowledgement after a due-date change: smoke row 7 (`docs/READINESS.md`).
+
 ## Not testable here
 
 - The Clear verdict and an acknowledgement by a real second person (one account).
