@@ -31,7 +31,7 @@ The validator refuses a transition it cannot check (Jira or storage did not answ
 | What | Bound | Where |
 |---|---|---|
 | Open work items read for a project page | 100, and the page says when the list was cut | `src/jira.ts` |
-| Work items read by Bounce autopsy | 50 with a stored handoff, changed in the last 60 days | `src/resolvers/index.ts` |
+| Work items read by Bounce autopsy | the work items changed in the last 60 days, the first 100 Jira returns; Jira history read for at most 50 stored handoffs that were Clear; the page says when either list was cut | `src/jira.ts`, `src/resolvers/index.ts` |
 | Work items reached by Export and Delete | every one the administrator can see, open or done, up to 2000 stored work items per site; the delete message says when cut | `src/store.ts`, `src/jira.ts` |
 | Activity list per project | latest 300 events | `src/audit.ts` |
 | Proposals per work item | 5 | `src/decisions/validate.ts` |
