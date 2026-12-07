@@ -4,7 +4,8 @@
 
 | File | What it is |
 |---|---|
-| `DEVPOST.md` | The submission text: what the app does, testing instructions, what was seen working and what was not |
+| `TESTING.md` | The judges' path through the app in about 10 minutes, with the exact read-backs to type |
+| `DEVPOST.md` | The submission text: what the app does, what was seen working and what was not. The copy here is a draft of 2026-11-16, not kept current; the test steps are in `TESTING.md` |
 | `PRIVACY.md` | What is stored, under which keys, and what export and delete cover |
 | `SECURITY.md` | Who reads what as whom, and what is not covered |
 | `READINESS.md` | What was tried before the freeze: security, conflicting flows, the smoke list, and what was not tried |

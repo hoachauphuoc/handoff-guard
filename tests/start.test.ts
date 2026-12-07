@@ -33,14 +33,15 @@ describe("start page", () => {
     expect(empty.steps.map((s) => s.state)).toEqual(["next", "open", "open"]);
   });
 
-  it("says how to open the panel in the same words as the context row, README and DEVPOST", async () => {
+  it("says how to open the panel in the same words as the context row, README, DEVPOST and TESTING", async () => {
     const { OPEN_PANEL } = await import("../src/guide/start");
     const context = (await import("../src/frontend/context.tsx?raw")).default;
     const readme = (await import("../README.md?raw")).default;
     const devpost = (await import("../docs/DEVPOST.md?raw")).default;
+    const testing = (await import("../docs/TESTING.md?raw")).default;
     expect(startView({ project, inForceCount: 1, itemKey: "MOBL-58" }).steps[1]!.how).toContain(OPEN_PANEL);
     expect(context).toContain("${OPEN_PANEL}");
-    for (const doc of [readme, devpost]) expect(doc).toContain('"View app actions"');
+    for (const doc of [readme, devpost, testing]) expect(doc).toContain('"View app actions"');
   });
 
   it("links steps 2 and 3 to a real work item, and says so when there is none", () => {
