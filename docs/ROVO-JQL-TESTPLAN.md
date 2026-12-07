@@ -142,7 +142,7 @@ The Rovo path **meets the JQL job** when all P0 cases pass and no case in D, R3,
 ## Known gaps to decide before running
 
 - F9: `check-condition` does not enforce the 300-character limit that saving enforces. Either enforce it there or let the draft refusal carry the message.
-- S6, S5 at full scale need a larger project, and R8 needs a non-admin MCP caller (seen as a project administrator, `docs/READINESS.md` T09); until then they are covered by unit tests only, and the plan says so in the run log.
+- S6, S5 at full scale need a larger project; until then they are covered by unit tests only, and the plan says so in the run log. R8 has been seen for both roles, a project administrator and a plain member (`docs/READINESS.md` T09, 2026-11-18).
 - A real run needs a second account (B) and one more project (C); without them D2, D12, C4 and F16 stay unseen.
 
 ## Order of runs
@@ -275,7 +275,7 @@ Open: F13 (prompt: when the rule is about anything other than the one work item'
 
 Sweep part 3 ran on the production agent: of the two agents named Handoff Guard in the picker, the first is development and the second is production. N1 and D14 read the same on both.
 
-Not run: D2, C4, F16, D12, S3 to S6, R8 as a non-admin (second account, second project or bigger project needed; R8 as an administrator is seen, READINESS T09); E2 (validator on a transition); E4; proposals left from ROVO-TESTS row 7 on MOBL-53.
+Not run: D2, C4, F16, D12, S3 to S6, R8 as a non-admin (second account, second project or bigger project needed; R8 as an administrator is seen, READINESS T09); E2 (validator on a transition); E4; proposals left from ROVO-TESTS row 7 on MOBL-53. (R8 as a non-admin was run on 2026-11-18, READINESS T09.)
 
 ### After the council fixes (development 10.60.0, 2026-11-16, development agent)
 
@@ -285,3 +285,13 @@ Not run: D2, C4, F16, D12, S3 to S6, R8 as a non-admin (second account, second p
 | A filter Jira cannot run (`reviewer_signoff = Done`) | Pass: Jira's message word for word, then "No work items were counted."; no counts. |
 | draft-receipt on MOBL-58 by someone who is not its receiver | Pass: "Only the receiver of the handoff prepared on MOBL-58 can save a draft of its answers. Nothing was saved." Flaw: the agent then said "Handoff Guard could not check the work item", which is wrong (the check ran, the save was refused). Prompt rule 5 changed at 10.61.0 (quote a refusal as given; "could not check" only when there is no quote). Rerun in a new chat at 10.61.0: pass, the refusal quote and nothing else about a failed check. In the old chat the agent repeated its earlier sentence. |
 | Sixth Jira filter refused at save | Not run on the site: it needs five filters in force on development. Unit tests cover it, including the superseded and replaced cases. |
+
+## Run log: production while filming the video (account A, project administrator, MOBL)
+
+Each run was a take of the demo video (`docs/SHOOTING-SCRIPT.md`, T9), on the production agent, in a new chat opened from the production panel. Each draft was discarded after the take, so no condition is in force from these runs.
+
+| Date | Case | Result |
+|---|---|---|
+| 2026-11-29 | F2, then D: "Would the filter prioritee = Highest work as a rule in MOBL?", then "Yes, check ..." | Pass: Jira's error word for word and `priority = Highest` offered; the counts came from code, 2 of 51 open work items match; a draft was stored and shown under "Drafted with Rovo (not in force)". |
+| 2026-12-06 | D after 43cff69: check, then draft, `priority = Highest` | Pass: the check's reply read "This check changed nothing; a draft is stored only when you ask for one." beside "Stored as a draft." |
+| 2026-12-07 | F1 and F12 asked in plain words, then D: `Only Highest priority work should go to review in MOBL. Write that as a filter, check what it would block, and draft it as a rule called "Only Highest priority goes to review".` | Pass: the agent wrote `priority = Highest` itself, called `check-condition` and then `draft-condition`, gave the counts as code returned them, and said the draft is stored and not in force until it is confirmed on the Decisions page. |
