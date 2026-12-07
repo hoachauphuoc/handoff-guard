@@ -1,5 +1,5 @@
 take|in|out|speed|hold|base|zoom|box|step|who|fade|label|caption|pair
-CARD_TITLE|0|3.6|1|0||||||||Handoff Guard: the read-back gate for Jira handoffs.
+CARD_TITLE|0|4.8|1|0||||||||Handoff Guard: the read-back gate for Jira handoffs.
 CARD_FIGURE|0|6|1|0||||||0.4||In two large open-source projects, 37-44% of bug reports were reassigned, and reassigned reports took longer to fix.
 T03a|15|21|1|0|112|335,370,1200@-||Preview: the read-back|Receiver's screen|0.4||The team decided this ships by the end of 2026. The person taking it over says January.
 T03a|22|27|1|1|112|335,370,1200@-||Preview: the read-back|Receiver's screen|||Handoff Guard refuses that read-back, in plain code, before the work moves on.

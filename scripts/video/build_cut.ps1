@@ -112,9 +112,10 @@ foreach ($r in $rows) {
   }
   switch ($r.take) {
     'CARD_TITLE' { New-Card $seg $len @(
-        @('Handoff Guard', $bold, 110, 'white', 'h/2-200'),
-        @('The read-back gate for Jira handoffs', $font, 52, '0xFACC15', 'h/2-50'),
-        @('Rules decide the verdict in plain code. Models only explain.', $font, 36, '0xCBD5E1', 'h/2+50')) }
+        @('Handoff Guard', $bold, 110, 'white', 'h/2-230'),
+        @('The read-back gate for Jira handoffs', $font, 52, '0xFACC15', 'h/2-80'),
+        @('For release owners and team leads', $font, 40, 'white', 'h/2+10'),
+        @('Rules decide the verdict in plain code. Models only explain.', $font, 36, '0xCBD5E1', 'h/2+80')) }
     'CARD_FIGURE' { New-Card $seg $len @(
         @('37-44%', $bold, 150, 'white', 'h/2-230'),
         @("of bug reports were reassigned in two large open-source projects,`nand reassigned reports took longer to fix.", $font, 44, 'white', 'h/2-20'),
