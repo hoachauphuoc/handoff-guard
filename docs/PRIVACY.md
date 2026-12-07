@@ -4,7 +4,7 @@ Handoff Guard stores only work records, in Forge storage of the installation. It
 
 ## What is stored
 
-- Decisions a person confirmed: title, scope, constraints, source reference (a work item key), who confirmed and when, and the evidence quote (up to 300 characters) it was confirmed from, so a marked decision already in the ledger is recognised.
+- Decisions a person confirmed: title, scope, constraints, source reference (a work item key), an optional link to where it was decided (https only, up to 300 characters; shown beside the decision and never opened or read by the app), who confirmed and when, and the evidence quote (up to 300 characters) it was confirmed from, so a marked decision already in the ledger is recognised.
 - Handoff records: sender and receiver account ids, which decisions the receiver acknowledged, timestamps.
 - With each acknowledgement, a fingerprint of the work item at that moment: the due date, labels and components as values, and the summary and description only as a short hash (no text). It lets the panel say what changed since the receiver acknowledged.
 - Two texts a person types in the panel, both work-record text: the sender's contingency (at most 300 characters) and the receiver's read-back (at most 600 characters, replaced each time it is given). Neither is written by Rovo or by an action, and neither is chat.
