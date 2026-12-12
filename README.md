@@ -6,6 +6,8 @@
 
 **The read-back gate for Jira handoffs:** the receiver restates the decisions that bind the work, and plain code refuses a restatement that contradicts one.
 
+![How Handoff Guard works: decisions, handoff, read-back, rule check, verdict](docs/handoff-guard-system.png)
+
 For software teams whose Jira work items change owner while the work is still open: release work passed between engineers, on-call rotation, cover for someone on leave. The decisions that bind such work often live in one person's head, a page or a comment, and the next person finds them late.
 
 In one example: your team agreed that work ships by 31 December 2026 (a **decision**). When the work moves to a new owner (a **handoff**), that person writes what they will do (a **read-back**). Handoff Guard refuses "I'll ship on 15 January 2027" and accepts "I'll ship by 15 December 2026"; when nothing is missing, the handoff is **Clear**.
