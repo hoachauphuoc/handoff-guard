@@ -782,7 +782,11 @@ const App = () => {
           {confirmRemove && <Button onClick={() => setConfirmRemove(false)}>Cancel</Button>}
         </SectionMessage>
       )}
-      <Text>Source: rule check, {count(state.decisionCount, "stored decision")} for this project.</Text>
+      {/* In force is the number the start page shows; superseded ones are stored too, so both are named. */}
+      <Text>
+        Source: rule check, {count(state.inForceCount, "decision")} in force for this project
+        {state.decisionCount > state.inForceCount ? ` (${state.decisionCount} stored, counting superseded ones)` : ""}.
+      </Text>
     </Stack>
   );
 };
