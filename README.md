@@ -169,6 +169,10 @@ See `docs/PRIVACY.md` and `docs/SECURITY.md`. `docs/READINESS.md` records what w
 - Layout: UI Kit panels in `src/frontend/`; their server side in `src/resolvers/index.ts`; the Rovo and MCP actions in `src/actions/`; both call the rule core in `src/rules/` (`checkHandoff()`), with the Jira reads in `src/jira.ts` and the workflow validators in `src/validator.ts`.
 - Every storage write goes through `src/store.ts`; the keys are listed in `docs/PRIVACY.md`. The docs are indexed in `docs/README.md`, the data in `data/README.md`.
 
+## Acknowledgements
+
+Said Ben Naceur (Atlassian Community Champion) reviewed the Jira experience and the source code in December 2026. What changed after his review, and what did not and why, is in `docs/READINESS.md` ("Community Champion review, 2026-12-15").
+
 ## License
 
 MIT, see `LICENSE`.

@@ -133,6 +133,21 @@ The same reviewer watched the demo video draft (v10, frames every 5 s, captions 
 
 Not taken: a QR code or short link on the closing card (viewers come from the Devpost entry, where the install link is). The figure card now names Mozilla and Eclipse. Unchanged by the video, as they say: T09 beyond the one MCP example, T10, and the Marketplace items of their Rev. 04.
 
+## Community Champion review, 2026-12-15
+
+Said Ben Naceur, an Atlassian Community Champion, reviewed the Jira experience and the source code and agreed to be named here. His points, and what was done:
+
+| Point | Result |
+|---|---|
+| A simpler, guided flow in the issue panel | Not redesigned after the code freeze: the panel already opens on the verdict and one "Your next step" card, with the rest under Show everything, and the published video shows that layout. The next row is the part that fits now |
+| "Needs info" should say what is missing, who acts, and what makes it ready | Fixed (f141034): the verdict card now ends "To reach Clear: N things left: … for the sender (name), … for the receiver (name).", counted from the action list, so a Clear handoff shows no such line (`tests/ipass.test.ts`) |
+| The validator does not require the receiver to be the assignee | Already possible, now said where the limit is stated (7b14a38): the extra check "Require the work item to be assigned to the receiver" on the Decisions page makes the handoff not Clear until the receiver holds the work item, so the validator refuses (`docs/LIMITS.md`, `docs/SECURITY.md`) |
+| The validator reads as the app: test permission boundaries | Stated (7b14a38): Jira calls the validator only for a transition it already let that person start; the answer is pass or refuse with the findings' text. Not tried: a person who can start a transition on a work item they cannot browse (no such account on the test sites) |
+| Make the read-back limits visible | Already shown beside both read-back boxes (practice and receiver): what code checks (dates, labels, components) and that the rest is for a person. No change |
+| Start page says 3 decisions in force, panel says 4 stored | Fixed (87d97cf): the panel now reads "3 decisions in force for this project (4 stored, counting superseded ones)"; the sample set holds one superseded rule on purpose |
+| Rovo actions declared GET while some store drafts or proposals | Kept, on purpose: nothing changes in Jira and nothing stored binds until a person confirms it (`docs/SECURITY.md`, README "Rovo MCP server"). CREATE would make Rovo ask before writing a draft that binds nothing |
+| The Data Security & Privacy link did not open | Fixed on 2026-12-15 in the developer console: the privacy policy link on the install page was a private Claude Artifact and now points to `docs/PRIVACY.md` on GitHub, which opens without signing in. The install link itself did not change |
+
 ## Not tried
 
 - Three or more people on one work item (two accounts only).
