@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { THIRD_PERSON } from "../src/handoff/build";
+import { THIRD_PERSON, toWorkItem } from "../src/handoff/build";
+import { fingerprintOf } from "../src/handoff/drift";
 import type { HandoffRecord } from "../src/handoff/types";
 import { NO_RULES, type Decision } from "../src/rules/types";
 
@@ -134,6 +135,25 @@ describe("validator", () => {
     const res = await validate({ issue: { key: "ABC-1" } });
 
     expect(res.result).toBe(false);
+  });
+
+  it("checks again at transition time: a due date moved after Clear holds the transition, even inside the limit", async () => {
+    // Clear when acknowledged: the receiver read back the decision against due date 2026-05-20.
+    const acknowledged = fingerprintOf(toWorkItem("ABC-1", (await (await jiraIssue()).json()).fields));
+    mocks.getDecisions.mockResolvedValue([dueDecision]);
+    mocks.getRecord.mockResolvedValue({
+      ...baseRecord,
+      acknowledged: ["d1"],
+      acknowledgedAt: { d1: "2026-05-01T00:00:00.000Z" },
+      acknowledgedWith: { d1: acknowledged },
+    });
+    expect((await validate({ issue: { key: "ABC-1" } })).result).toBe(true);
+
+    // The stored record still says acknowledged; the date the receiver agreed to is no longer the one in Jira.
+    mocks.requestJira.mockResolvedValue(jiraIssue({ duedate: "2026-05-28" }));
+    const moved = await validate({ issue: { key: "ABC-1" } });
+    expect(moved.result).toBe(false);
+    expect(moved.errorMessage).toContain("Ship before freeze");
   });
 
   it("refuses a Clear handoff when the assignee is a third person", async () => {
