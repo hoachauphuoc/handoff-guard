@@ -208,7 +208,9 @@ See `docs/PRIVACY.md` and `docs/SECURITY.md`. `docs/READINESS.md` records what w
 
 ## Acknowledgements
 
-Said Ben Naceur (Atlassian Community Champion) reviewed the Jira experience and the source code in December 2026. What changed after his review, and what did not and why, is in `docs/READINESS.md` ("Community Champion review, 2026-12-15").
+Said Ben Naceur (Atlassian Community Champion) reviewed the Jira experience and the source code in December 2026. What changed after his review, and what did not and why, is in `docs/READINESS.md` ("Community Champion review, 2026-12-15"). His closing words, quoted with permission: "Overall, I think Handoff Guard addresses a meaningful problem. The strongest part is the idea of connecting team decisions with actual ownership transfers in Jira. With a simpler experience and a few improvements around permissions and validation, the app would be easier to trust and adopt."
+
+Camden Huffman (Litchfield Software), a pilot user, raised the case of a transition made by an automation rule being refused out of sight; after the fix, every refusal is written to Activity. Camden, quoted with permission: "surfacing the blocked transition in Activity is exactly what was missing". A rerun of Camden's two scenarios is planned, not done.
 
 ## License
 

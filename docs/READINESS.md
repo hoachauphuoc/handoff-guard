@@ -135,7 +135,11 @@ Not taken: a QR code or short link on the closing card (viewers come from the De
 
 ## Community Champion review, 2026-12-15
 
-Said Ben Naceur, an Atlassian Community Champion, reviewed the Jira experience and the source code and agreed to be named here. His points, and what was done:
+Said Ben Naceur, an Atlassian Community Champion, reviewed the Jira experience and the source code and agreed to be named and quoted here. His closing words (LinkedIn, 2026-12-15):
+
+> "Overall, I think Handoff Guard addresses a meaningful problem. The strongest part is the idea of connecting team decisions with actual ownership transfers in Jira. With a simpler experience and a few improvements around permissions and validation, the app would be easier to trust and adopt."
+
+His points, and what was done:
 
 | Point | Result |
 |---|---|
