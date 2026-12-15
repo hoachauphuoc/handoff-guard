@@ -44,8 +44,6 @@ That refusal is the point of the app: the receiver restates each decision, and p
 2. Open a work item, click the apps icon under the summary (tooltip "View app actions") and choose **Handoff Guard**. The panel opens on one card, "Your next step"; **Show everything** shows the rest, including a guide with three paths: "New to this project", "Handing over this work" (the default) and "Leaving the project". A step-by-step path of about 10 minutes, with the exact read-backs to type, is in `docs/TESTING.md`. One account is enough to see a refusal and an accepted read-back; reaching Clear needs a second user as receiver.
 3. Teamwork Graph needs no setup from you. If it returns nothing, was not asked, or could not be read (one retry, then the app says so), the app says which, and no rule depends on it.
 
-A ready-made judge site is listed in the Devpost testing instructions.
-
 ## Claims, and where to check them
 
 Each claim names the code that makes it true and the test that fails if it stops being true. `npm test` runs them all.
