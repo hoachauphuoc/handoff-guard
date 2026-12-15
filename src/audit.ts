@@ -11,8 +11,10 @@ export type AuditAction =
   | "readback_refused"
   | "data_deleted"
   | "rule_changed"
-  | "draft_discarded";
+  | "draft_discarded"
+  | "gate_refused";
 
+/** `who` is empty for the workflow gate: Jira's validator call names no person, and an automation rule is none. */
 export type AuditEvent = { at: string; who: string; action: AuditAction; ref: string };
 
 export const AUDIT_CAP = 300;
@@ -34,6 +36,7 @@ export const AUDIT_TEXT: Record<AuditAction, string> = {
   data_deleted: "deleted this project's app data",
   rule_changed: "switched a project check",
   draft_discarded: "discarded a condition drafted with Rovo",
+  gate_refused: "refused a transition of",
 };
 
 export const RULE_LABELS: Record<string, string> = {
@@ -50,7 +53,16 @@ export function auditText(e: AuditEvent): string {
     const on = state === "on" || state === "released";
     if (label !== undefined && (on || state === "off" || state === "retired")) return `switched ${on ? "on" : "off"} the check: ${label}.`;
   }
+  if (e.action === "gate_refused") return `${AUDIT_TEXT[e.action]} ${e.ref}.`;
   return `${AUDIT_TEXT[e.action]} (${e.ref}).`;
+}
+
+/**
+ * When the workflow gate last refused a transition of this work item, or null. The trail is newest first; a
+ * refusal from before the handoff was prepared (again) was about an earlier handoff, so it is not counted.
+ */
+export function lastGateRefusal(events: AuditEvent[], key: string, since: string | null): string | null {
+  return events.find((e) => e.action === "gate_refused" && e.ref === key && (since === null || e.at >= since))?.at ?? null;
 }
 
 export type MonthCounts = { month: string; prepared: number; acknowledged: number; refused: number; decisions: number };

@@ -9,6 +9,7 @@ const mocks = vi.hoisted(() => ({
   getDecisions: vi.fn(),
   getRecord: vi.fn(),
   getRules: vi.fn(),
+  addAudit: vi.fn(async () => undefined),
   withConditions: vi.fn(async (rows: unknown[]) => rows),
 }));
 
@@ -26,6 +27,7 @@ vi.mock("../src/store", async () => {
     getDecisions: mocks.getDecisions,
     getRecord: mocks.getRecord,
     getRules: mocks.getRules,
+    addAudit: mocks.addAudit,
   };
 });
 
@@ -259,5 +261,31 @@ describe("validator", () => {
     const decisionsOnly = await validateDecisions({ issue: { key: "ABC-1" } });
     expect(decisionsOnly.result).toBe(false);
     expect(decisionsOnly.errorMessage).toMatch(/^Handoff Guard could not check this work item/);
+  });
+});
+
+describe("refusals are written down", () => {
+  it("records each refusal in the project's activity, with no person and no text", async () => {
+    await validate({ issue: { key: "ABC-1" } });
+    expect(mocks.addAudit).toHaveBeenCalledTimes(1);
+    expect(mocks.addAudit).toHaveBeenCalledWith("ABC", { at: expect.any(String), who: "", action: "gate_refused", ref: "ABC-1" });
+
+    mocks.requestJira.mockResolvedValue(jiraIssue({ duedate: "2026-06-15" }));
+    mocks.getDecisions.mockResolvedValue([dueDecision]);
+    await validateDecisions({ issue: { key: "ABC-1" } });
+    expect(mocks.addAudit).toHaveBeenCalledTimes(2);
+  });
+
+  it("records nothing when the transition goes through", async () => {
+    mocks.getRecord.mockResolvedValue({ ...baseRecord, acknowledged: [] });
+    const res = await validate({ issue: { key: "ABC-1" } });
+    expect(res.result).toBe(true);
+    expect(mocks.addAudit).not.toHaveBeenCalled();
+  });
+
+  it("records nothing when the work item could not be read, since its project is not known", async () => {
+    mocks.requestJira.mockResolvedValue({ ok: false, status: 404, json: async () => ({}) });
+    expect((await validate({ issue: { key: "ABC-1" } })).result).toBe(false);
+    expect(mocks.addAudit).not.toHaveBeenCalled();
   });
 });

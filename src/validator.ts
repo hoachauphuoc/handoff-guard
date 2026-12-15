@@ -4,7 +4,7 @@ import { applyModifiedFields, decisionGuardResponse, handoffFrom, heldByThirdPer
 import type { ValidatorResponse } from "./handoff/types";
 import { checkHandoff, checkItem } from "./rules/checkHandoff";
 import type { WorkItem } from "./rules/types";
-import { getDecisions, getRecord, getRules } from "./store";
+import { addAudit, getDecisions, getRecord, getRules } from "./store";
 
 // On a site (2026-11-18) Jira sent `modifiedFields` at the top of the payload and `transition` held only
 // `from` and `to`; the Forge docs show it inside `transition`. Both places are read, the top first.
@@ -36,11 +36,11 @@ export async function validate(payload: ValidatorPayload): Promise<ValidatorResp
     const [decisions, record, rules] = await Promise.all([getDecisions(read.item.projectKey), getRecord(read.issueId), getRules(read.item.projectKey)]);
     const item = (await withConditions([read], decisions, "app"))[0]?.item ?? read.item;
     if (!record) {
-      return { result: false, errorMessage: "Prepare the handoff in the Handoff Guard panel first." };
+      return noted(read.item, { result: false, errorMessage: "Prepare the handoff in the Handoff Guard panel first." });
     }
     const response = validatorResponse(checkHandoff(handoffFrom(item, record, decisions, rules), decisions));
     // Checked only when the handoff is otherwise Clear: other findings already refuse and say why.
-    return response.result && heldByThirdPerson(item, record) ? { result: false, errorMessage: THIRD_PERSON } : response;
+    return noted(read.item, response.result && heldByThirdPerson(item, record) ? { result: false, errorMessage: THIRD_PERSON } : response);
   } catch (e) {
     return failClosed(e);
   }
@@ -53,10 +53,18 @@ export async function validateDecisions(payload: ValidatorPayload): Promise<Vali
     const read = await readAfterTransition(payload);
     const decisions = await getDecisions(read.item.projectKey);
     const item = (await withConditions([read], decisions, "app"))[0]?.item ?? read.item;
-    return decisionGuardResponse(checkItem(item, decisions));
+    return noted(read.item, decisionGuardResponse(checkItem(item, decisions)));
   } catch (e) {
     return failClosed(e);
   }
+}
+
+// A transition made by an automation rule shows the refusal only in that rule's audit log, where nobody may
+// look, so each refusal is also written to the project's Activity and shown on the panel. No text of the
+// refusal is kept, only that it happened. addAudit never throws, so the answer to Jira is the same either way.
+async function noted(item: WorkItem, response: ValidatorResponse): Promise<ValidatorResponse> {
+  if (!response.result) await addAudit(item.projectKey, { at: new Date().toISOString(), who: "", action: "gate_refused", ref: item.key });
+  return response;
 }
 
 // A gate that cannot check must not let the transition through.

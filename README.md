@@ -78,7 +78,9 @@ Two workflow validators, added by a Jira admin to a transition in the workflow e
 - **Handoff Guard** (`handoff-guard-validator`): lets the transition through only when the prepared handoff is Clear and the work item is held by its sender, its receiver or no one.
 - **Handoff Guard: no decision contradicted** (`decision-guard-validator`): for transitions that are not a handoff. It needs no handoff record and refuses only when the work item breaks a decision that binds it.
 
-Both read the work item as the app (a validator carries no user session) and refuse when they cannot check.
+Both read the work item as the app (a validator carries no user session) and refuse when they cannot check. They check the rules again at every transition rather than trusting a stored verdict: if the due date moves after a handoff was Clear, the receiver's acknowledgement no longer matches the work item and the transition is held.
+
+Every refusal is also written to the project's Activity on the Decisions page ("The workflow gate refused a transition of MOBL-53.") and shown on the work item's panel. A transition made by an automation rule is refused like any other, but Jira shows the reason only in that rule's audit log, so without this nobody might see why the work item did not move.
 
 One trigger (`handoff-guard-reassigned`, on `avi:jira:updated:issue`): when the assignee changes from one person to another, it records a handoff from the old assignee to the new one, so the receiver's decisions are listed without anyone clicking Prepare. It reads nothing from Jira and writes only that record. A newly set or removed assignee, or a record that already names the new person, is left alone; a different receiver replaces the record, so acknowledgements never carry over to a new person.
 

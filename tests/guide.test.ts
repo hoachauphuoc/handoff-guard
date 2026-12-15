@@ -30,6 +30,7 @@ const state = (over: Partial<PanelState> = {}): PanelState => ({
   inForceCount: 0,
   exampleReadBack: "",
   gateHeld: false,
+  gateRefusedAt: null,
   decisionCount: 0,
   practiceFindings: [],
   proposals: [],

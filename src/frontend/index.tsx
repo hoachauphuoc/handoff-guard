@@ -337,6 +337,12 @@ const App = () => {
           )}
         </>
       )}
+      {/* An automation rule's transition is refused out of sight, in that rule's own audit log; this says it happened. */}
+      {state.gateRefusedAt && result?.verdict !== "clear" && (
+        <SectionMessage appearance="warning" title="The workflow gate refused a transition of this work item">
+          <Text>{`Last refused ${state.gateRefusedAt.slice(0, 16).replace("T", " ")} UTC. A person sees the reason in Jira; an automation rule shows it only in that rule's audit log. The gate refuses until this handoff is Clear, and what is missing is listed above.`}</Text>
+        </SectionMessage>
+      )}
       {/* Before the first handoff a reader has met none of the app's words; after it, the example is under Show everything. */}
       {(!record || everything) && (
         <SectionMessage appearance="information" title={HOW_IT_WORKS_TITLE}>

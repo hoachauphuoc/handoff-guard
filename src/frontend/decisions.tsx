@@ -587,7 +587,8 @@ const App = () => {
       {state.activity.map((e, i) => (
         <Text key={i}>
           {`${e.at.slice(0, 16).replace("T", " ")} UTC: `}
-          <User accountId={e.who} />
+          {/* The workflow gate acts for no person, so it is named instead of shown as one. */}
+          {e.who === "" ? "The workflow gate" : <User accountId={e.who} />}
           {` ${auditText(e)}`}
         </Text>
       ))}

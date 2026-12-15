@@ -20,7 +20,7 @@ import { driftByDecision, fingerprintOf, staleAcks } from "../handoff/drift";
 import type { AcknowledgeAllReply, HandoffRecord, PanelState, PracticeReadBackReply } from "../handoff/types";
 import { explainRefusal } from "../llm";
 import { MANAGE_DENIED } from "../authz";
-import { monthCounts, type AuditAction, type AuditEvent, type MonthCounts } from "../audit";
+import { lastGateRefusal, monthCounts, type AuditAction, type AuditEvent, type MonthCounts } from "../audit";
 import { changesAsUser, doneStatusIdsAsUser, isProjectAdminAsUser, jqlErrorsAsUser, latestOpenItemAsUser, withConditions, openItemsAsUser, projectItemsAmongAsUser, projectsAsUser, RECENT_DAYS, recentItemsAsUser, readItemAsUser as readItem } from "../jira";
 import { firstProject, startView, type StartProject, type StartView } from "../guide/start";
 import { bindingDecisions, checkHandoff } from "../rules/checkHandoff";
@@ -109,10 +109,10 @@ async function panelState(ctx: Ctx): Promise<PanelState> {
   // and the id are taken from the panel's context so the stored reads start with the Jira read; if Jira says
   // otherwise (a moved work item), the stored reads are done again with what Jira says.
   const reads = (projectKey: string, issueId: string) =>
-    Promise.all([getDecisions(projectKey), getRecord(issueId), getProposals(issueId), isProjectAdminAsUser(projectKey), getRules(projectKey), getDraft(issueId)]);
+    Promise.all([getDecisions(projectKey), getRecord(issueId), getProposals(issueId), isProjectAdminAsUser(projectKey), getRules(projectKey), getDraft(issueId), getAudit(projectKey)]);
   const guessed = { projectKey: projectOfKey(ctx.extension.issue.key), issueId: String(ctx.extension.issue.id) };
   const [{ item, issueId }, first] = await Promise.all([readItem(ctx.extension.issue.key), reads(guessed.projectKey, guessed.issueId)]);
-  const [decisions, record, stored, canManage, rules, savedDraft] =
+  const [decisions, record, stored, canManage, rules, savedDraft, audit] =
     item.projectKey === guessed.projectKey && issueId === guessed.issueId ? first : await reads(item.projectKey, issueId);
   const viewerIsReceiver = record !== null && ctx.accountId !== undefined && ctx.accountId === record.toId;
   // A draft is the receiver's to sign; nobody else is shown it.
@@ -141,6 +141,7 @@ async function panelState(ctx: Ctx): Promise<PanelState> {
     canPrepare: mayPrepare(record, viewerId, item.assigneeId, canManage),
     isReceiver: record !== null && viewerId !== null && viewerId === record.toId,
     gateHeld: record !== null && heldByThirdPerson(item, record),
+    gateRefusedAt: lastGateRefusal(audit, item.key, record?.preparedAt ?? null),
     decisionCount: own.length,
     proposals,
     practiceFindings: practice.findings.filter((f) => PRACTICE_RULES.includes(f.rule)),
