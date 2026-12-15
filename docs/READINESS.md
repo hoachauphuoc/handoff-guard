@@ -155,7 +155,7 @@ Only feedback that was received is listed; a person is named only with their per
 | Date | From | What they raised | What was done |
 |---|---|---|---|
 | 2026-12-15 | Said Ben Naceur, Atlassian Community Champion (named with permission) | Eight points from the Jira experience and the source code | See the section above; fixes on production 3.79.0 |
-| 2026-12-15 | The maker of other Jira and Confluence apps, on LinkedIn (not named; permission not asked yet) | Does the gate re-check at transition time or trust a stored Clear? A transition made by an automation rule is refused out of sight, in the rule's audit log | Re-check: already so, now pinned by a test (317519a). Automation: every refusal is written to Activity and shown on the panel (35ce2c1), seen on production 3.80.0 on MOBL-53 |
+| 2026-12-15 | Camden Huffman, Litchfield Software, maker of other Jira and Confluence apps, on LinkedIn (named with permission, 2026-12-15; first pilot user) | Does the gate re-check at transition time or trust a stored Clear? A transition made by an automation rule is refused out of sight, in the rule's audit log | Re-check: already so, now pinned by a test (317519a). Automation: every refusal is written to Activity and shown on the panel (35ce2c1), seen on production 3.80.0 on MOBL-53 |
 
 Two more people said they would try the app; nothing is recorded here until their notes arrive.
 
