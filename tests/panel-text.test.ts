@@ -243,3 +243,15 @@ describe("two-click buttons", () => {
     expect(page).toContain("confirmRetire === d.id && <Button onClick={() => setConfirmRetire(null)}>Cancel</Button>");
   });
 });
+
+describe("a refused transition on the panel", () => {
+  it("is read for this work item, counting only refusals since the handoff was prepared", () => {
+    expect(resolvers).toContain("getAudit(projectKey)]);");
+    expect(resolvers).toContain("gateRefusedAt: lastGateRefusal(audit, item.key, record?.preparedAt ?? null),");
+  });
+
+  it("is shown while the handoff is not Clear, and goes once it is", () => {
+    expect(panel).toMatch(/\{state\.gateRefusedAt && result\?\.verdict !== "clear" && \(\s*<SectionMessage appearance="warning" title="The workflow gate refused a transition of this work item">/);
+    expect(panel).toContain("an automation rule shows it only in that rule's audit log");
+  });
+});
