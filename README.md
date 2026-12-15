@@ -14,6 +14,16 @@ In one example: your team agreed that work ships by 31 December 2026 (a **decisi
 
 A Forge app for Jira. When a work item is handed to someone else, the receiver restates each recorded decision that binds it, and plain code refuses a restatement that contradicts one in ways it can detect, for example a date after a recorded limit or a required label described as skipped. It does not catch every contradiction or prove understanding. Rules also check what is missing from the work item. The verdict (Clear, Needs info, Blocked) always comes from plain code (`checkHandoff()`); Rovo only explains it and proposes decisions that a person must confirm.
 
+## For judges
+
+| Criterion | Where to look |
+|---|---|
+| Technological Implementation | [`src/rules/checkHandoff.ts`](src/rules/checkHandoff.ts) decides the verdict in plain code; [`src/validator.ts`](src/validator.ts) is the workflow gate; [`manifest.yml`](manifest.yml) has the Jira panel, validator, Rovo agent, Rovo MCP server and Teamwork Graph reads; each claim with its test in [Claims, and where to check them](#claims-and-where-to-check-them) |
+| Design | [Try it in 3 minutes](#try-it-in-3-minutes); the issue panel [`src/frontend/index.tsx`](src/frontend/index.tsx); [Accessibility](#accessibility) |
+| Potential Impact | [Measurement](#measurement): 36 of 40 samples agree with labels decided by two paid human experts each; [`docs/READINESS.md`](docs/READINESS.md): the review by Said Ben Naceur (Atlassian Community Champion), each of his eight points with what was done |
+| Innovation | The receiver's read-back is refused by plain code when it contradicts a recorded decision; a model only explains ([`src/handoff/teachback.ts`](src/handoff/teachback.ts)) |
+| Presentation | [Demo video (4:11)](https://youtu.be/sn2UKksops0), chapters labelled by criterion; testing path in [`docs/TESTING.md`](docs/TESTING.md) |
+
 ## Try it in 3 minutes
 
 What you will see: the Handoff Guard panel on a work item refuses a read-back that contradicts a team decision, says why, accepts a corrected one, and shows the verdict the rule check would give if a second person had sent it. Five steps, one account, nothing written to Jira; a real Clear needs a second account.
