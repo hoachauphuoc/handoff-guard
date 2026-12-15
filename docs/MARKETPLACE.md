@@ -48,6 +48,8 @@ Possibly, but not much and not soon. An individual in Vietnam can register as a 
 
 ## 5. Codegeist 2026 bonus "Best Marketplace published app"
 
+**Verified 2026-12-15** on the official rules page (https://codegeist2026.devpost.com/rules, read in a browser): $1,500, six winners, open to "All Eligible Submissions that are published to the Marketplace or submitted for listing. Provide either the link to the listing or link to the Marketplace review ticket." No approval deadline is stated. A submission can win one grand prize and one bonus prize, and the Devpost form takes one bonus prize. The owner submitted the listing (ticket ECOHELP-197999) and selected this prize on 2026-12-15. The paragraph below is the earlier, unverified note.
+
 **UNVERIFIED.** https://codegeist2026.devpost.com/rules returns HTTP 403 (Cloudflare bot check) to both the fetch tool and the built-in browser, and a web search found nothing on this prize. The prize name comes from the owner's task, not from a page I read. The owner should open the rules page in a normal browser and check: what proof is required (listing URL or review ticket), the deadline for that proof (which may be after 2026-12-22), the prize amount, and whether an installation link must keep working during judging.
 
 ## 6. Market view and first-year estimate

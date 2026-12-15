@@ -2,7 +2,7 @@
 
 **Status, 15 December 2026:** the owner submitted "Handoff Guard for Jira" (version 3.81.0, free, Jira Cloud) for approval under the partner PhuocHoa Dev. Review ticket: [ECOHELP-197999](https://ecosystem.atlassian.net/browse/ECOHELP-197999). Pending approval; Atlassian says review usually takes 5-10 business days. The Privacy & Security tab cannot be edited while the app is pending; its answers are ready in the listing draft (section 7) for after approval.
 
-Read from Atlassian's pages on 2026-11-18 (Tavily). Background and money: `docs/MARKETPLACE.md`. Submitting is the owner's; nothing here is submitted. The owner registered a free partner profile on 2026-11-18.
+Read from Atlassian's pages on 2026-11-18 (Tavily). Background and money: `docs/MARKETPLACE.md`. Submitting is the owner's; the owner submitted the listing on 2026-12-15 (status at the top). The owner registered a free partner profile on 2026-11-18.
 
 Sources: [List a Forge app](https://developer.atlassian.com/platform/marketplace/listing-forge-apps), [App approval guidelines](https://developer.atlassian.com/platform/marketplace/app-approval-guidelines), [Security workflow](https://developer.atlassian.com/platform/marketplace/app-approval-security-workflow/), [Privacy and Security tab](https://developer.atlassian.com/platform/marketplace/security-privacy-tab), [Pre-launch trust checklist](https://developer.atlassian.com/platform/marketplace/pre-launch-trust-checklist/).
 
@@ -30,10 +30,10 @@ Sources: [List a Forge app](https://developer.atlassian.com/platform/marketplace
 | Personal data report and erase flow (Forge user privacy guidelines) | Claude | Export and delete per project exist; deleting one person's data on request is stated as not supported (`docs/PRIVACY.md`), done by GitHub issue. Review this answer before submitting |
 | Documentation that explains setup and use | Claude | README and the start page |
 | Support contact | Owner | GitHub issues only. Atlassian passes end-user questions to an email the partner gives; a mailbox is needed (a Gmail address is fine for a free app; it is refused only for paid-via-Atlassian) |
-| Marketing assets: logo, banner, screenshots | Owner takes, Claude can resize | Logo and 144 px logo in `docs/marketplace/`; no banner, no screenshots. "Recommended, not required for free apps" |
+| Marketing assets: logo, banner, screenshots | Owner takes, Claude can resize | Done 2026-12-15: logo, banner and three highlight images in `docs/marketplace/`, uploaded to the listing. "Recommended, not required for free apps" |
 | No advertising, works without a third-party account | Claude | Holds |
 | Source licence matches what is reported | Claude | `LICENSE` is MIT, `package.json` says MIT |
-| Listing in the Partner Portal | Owner | Open |
+| Listing in the Partner Portal | Owner | Submitted 2026-12-15, ticket ECOHELP-197999, pending approval |
 
 ## The install-link problem
 
@@ -47,4 +47,4 @@ So listing does not force a second app. The earlier idea of a second app with it
 2. Claude: draft the Privacy and Security answers and the security questionnaire answers into a local file (no submission) once the owner has read the questions in the portal.
 3. Owner: banner and three screenshots, a support mailbox, the End User Terms choice.
 4. A second app is no longer needed for the judges (see above); decide only if a shareable link must outlive the listing.
-5. Submit after the Codegeist submission, unless the owner wants the "Best Marketplace published app" prize and has confirmed its proof and deadline on the rules page (`docs/MARKETPLACE.md` section 5, still unverified).
+5. Done 2026-12-15: the owner submitted the listing for the "Best Marketplace published app" prize (rules read 2026-12-15, `docs/MARKETPLACE.md` section 5) and selected that prize on the Devpost form. Left: the Privacy & Security tab, which is locked while the app is pending; answers are in the listing draft, section 7.
