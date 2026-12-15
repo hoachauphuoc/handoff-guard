@@ -25,3 +25,20 @@ describe("scopes", () => {
     expect(readme).toContain("agreement with Muse labels");
   });
 });
+
+describe("app.rovo metadata", () => {
+  // Atlassian requires it from 5 January 2027 for apps with rovo:skill or rovo:mcp modules.
+  const app = manifest.slice(manifest.indexOf("\napp:"));
+  const field = (name: string) => app.match(new RegExp(`^ {4}${name}: (.+)$`, "m"))?.[1] ?? "";
+
+  it("is present with Atlassian's limits", () => {
+    expect(app).toMatch(/^ {2}rovo:$/m);
+    expect(field("tag").length).toBeGreaterThan(0);
+    expect(field("tag").length).toBeLessThanOrEqual(8);
+    expect(field("description").length).toBeGreaterThan(0);
+    expect(field("description").length).toBeLessThanOrEqual(100);
+    const keywords = field("keywords").replace(/^\[|\]$/g, "").split(",").map((k) => k.trim()).filter(Boolean);
+    expect(keywords.length).toBeGreaterThan(0);
+    expect(keywords.join("").length).toBeLessThanOrEqual(50);
+  });
+});
