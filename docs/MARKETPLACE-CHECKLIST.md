@@ -1,5 +1,7 @@
 # Marketplace listing checklist (free app)
 
+**Status, 15 December 2026:** the owner submitted "Handoff Guard for Jira" (version 3.81.0, free, Jira Cloud) for approval under the partner PhuocHoa Dev. Review ticket: [ECOHELP-197999](https://ecosystem.atlassian.net/browse/ECOHELP-197999). Pending approval; Atlassian says review usually takes 5-10 business days. The Privacy & Security tab cannot be edited while the app is pending; its answers are ready in the listing draft (section 7) for after approval.
+
 Read from Atlassian's pages on 2026-11-18 (Tavily). Background and money: `docs/MARKETPLACE.md`. Submitting is the owner's; nothing here is submitted. The owner registered a free partner profile on 2026-11-18.
 
 Sources: [List a Forge app](https://developer.atlassian.com/platform/marketplace/listing-forge-apps), [App approval guidelines](https://developer.atlassian.com/platform/marketplace/app-approval-guidelines), [Security workflow](https://developer.atlassian.com/platform/marketplace/app-approval-security-workflow/), [Privacy and Security tab](https://developer.atlassian.com/platform/marketplace/security-privacy-tab), [Pre-launch trust checklist](https://developer.atlassian.com/platform/marketplace/pre-launch-trust-checklist/).

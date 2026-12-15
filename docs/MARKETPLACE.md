@@ -1,5 +1,7 @@
 # Can Handoff Guard earn money on the Atlassian Marketplace?
 
+**Update, 15 December 2026:** the free listing "Handoff Guard for Jira" was submitted for approval (review ticket [ECOHELP-197999](https://ecosystem.atlassian.net/browse/ECOHELP-197999)) and is pending. Status and steps: `docs/MARKETPLACE-CHECKLIST.md`.
+
 Researched 2026-11-12. Facts are cited with the official URL; anything not confirmed is marked **UNVERIFIED**. Several Atlassian pages are dated 2026 and may change; re-check before acting.
 
 ## Direct answer
