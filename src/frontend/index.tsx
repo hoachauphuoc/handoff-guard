@@ -12,7 +12,7 @@ import type { AcknowledgeAllReply, PanelState, PracticeReadBackReply } from "../
 import { GUIDE_SOURCE, HOW_IT_WORKS, HOW_IT_WORKS_TITLE, PATH_NAMES, PRACTICE_NONE, PRACTICE_READBACK_ACCEPTED, PRACTICE_READBACK_BUTTON, PRACTICE_READBACK_HOW, PRACTICE_READBACK_REFUSED, PRACTICE_REAL, PRACTICE_TITLE, PRACTICE_WOULD_BE, guideView, type GuidePath, type StepNeed, type StepState } from "../guide/steps";
 import { HINTS } from "../guide/hints";
 import { nextStep, SHOW_EVERYTHING, SHOW_LESS } from "../guide/next";
-import { BEFORE_READ_BACK, CONTINGENCY_MAX, READ_BACK_MAX, READ_BACK_MIN, READ_BACK_NOTE } from "../handoff/ipass";
+import { BEFORE_READ_BACK, CONTINGENCY_MAX, READ_BACK_MAX, READ_BACK_MIN, READ_BACK_NOTE, whoActs } from "../handoff/ipass";
 import { explanationNote, type Explanation } from "../handoff/explain";
 import { READ_BACK_LIMITS, TEACH_BACK_NOTE } from "../handoff/teachback";
 import type { Verdict } from "../rules/types";
@@ -305,6 +305,26 @@ const App = () => {
                 {open ? ` ${HINTS[f.rule]}` : ""}
               </Text>
             ))}
+            {/* What is left and whose move it is, without opening the action list; Clear has no actions, so no line. */}
+            {state.actions.length > 0 && (
+              <Text>
+                {`To reach Clear: ${count(state.actions.length, "thing")} left: `}
+                {whoActs(state.actions).map((g, i, all) => (
+                  <React.Fragment key={i}>
+                    {`${g.count} for the ${g.owner}`}
+                    {g.ownerId ? (
+                      <>
+                        {" ("}
+                        <User accountId={g.ownerId} />)
+                      </>
+                    ) : (
+                      ""
+                    )}
+                    {i < all.length - 1 ? ", " : "."}
+                  </React.Fragment>
+                ))}
+              </Text>
+            )}
           </VerdictCard>
           {!protocol && <Text>{BEFORE_READ_BACK}</Text>}
           {state.gateHeld && (

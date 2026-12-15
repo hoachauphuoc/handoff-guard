@@ -27,6 +27,7 @@ import {
   severityOf,
   severityText,
   unaddressed,
+  whoActs,
 } from "../src/handoff/ipass";
 import type { HandoffRecord } from "../src/handoff/types";
 import { bindingDecisions, checkHandoff } from "../src/rules/checkHandoff";
@@ -88,6 +89,30 @@ describe("action list", () => {
     const bad: Decision = { ...due, constraints: [{ kind: "dueNotAfter", date: "2026-02-30" }], confirmedBy: "carol" };
     const result = checkHandoff(handoffFrom(item(), record({ acknowledged: ["d2"] }), [bad]), [bad]);
     expect(actionList(result, people, [])).toEqual([{ owner: "decision owner", ownerId: "carol", text: expect.stringContaining("2026-02-30"), decisionId: "d2" }]);
+  });
+
+  it("counts who has to act, sender first, one entry per person", () => {
+    const it1 = item({ dueDate: null, labels: [] });
+    const result = checkHandoff(handoffFrom(it1, record(), [legal]), [legal]);
+    const actions = actionList(result, people, suggestFixes(it1, [legal]).changes);
+    expect(whoActs(actions)).toEqual([
+      { owner: "sender", ownerId: "a", count: 2 },
+      { owner: "receiver", ownerId: "b", count: 1 },
+    ]);
+    // Receiver actions listed first still come out after the sender's.
+    expect(whoActs([...actions].reverse()).map((g) => g.owner)).toEqual(["sender", "receiver"]);
+    const owners = [
+      { owner: "decision owner" as const, ownerId: "carol", text: "x" },
+      { owner: "decision owner" as const, ownerId: "dan", text: "y" },
+    ];
+    expect(whoActs(owners)).toEqual([
+      { owner: "decision owner", ownerId: "carol", count: 1 },
+      { owner: "decision owner", ownerId: "dan", count: 1 },
+    ]);
+  });
+
+  it("has nothing to say for a Clear handoff", () => {
+    expect(whoActs([])).toEqual([]);
   });
 
   type Sample = { handoff: { item: WorkItem; fromId: string | null; toId: string | null; acknowledged: string[] }; decisions: Decision[] };

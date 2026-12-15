@@ -58,6 +58,24 @@ export function actionList(result: HandoffResult, people: { fromId: string; toId
   return [...actions.filter((a) => a.severity === "block"), ...actions.filter((a) => a.severity !== "block")].map((a) => a.action);
 }
 
+export type ActionGroup = { owner: Owner; ownerId: string | null; count: number };
+
+/**
+ * Who has to act before the handoff can be Clear, as counts per person, sender first. Read from the action
+ * list, which is read from the findings, so an empty list (Clear) gives nothing to show.
+ */
+export function whoActs(actions: Action[]): ActionGroup[] {
+  const groups: ActionGroup[] = [];
+  for (const owner of ["sender", "receiver", "decision owner"] as Owner[]) {
+    for (const a of actions.filter((x) => x.owner === owner)) {
+      const g = groups.find((x) => x.owner === owner && x.ownerId === a.ownerId);
+      if (g) g.count += 1;
+      else groups.push({ owner, ownerId: a.ownerId, count: 1 });
+    }
+  }
+  return groups;
+}
+
 export { CONTINGENCY_MIN };
 export const CONTINGENCY_MAX = 300;
 
