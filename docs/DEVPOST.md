@@ -1,6 +1,6 @@
 # Devpost submission draft
 
-Owner submits. Category: Apps for Software Teams. Bonus prizes: Best Agents (rovo:agent and eight actions), Best app with MCP (rovo:mcp), Best apps with Teamwork Graph integration.
+Owner submits. Category: Apps for Software Teams. Bonus prize (the form allows one): Best Marketplace published app, with the review ticket ECOHELP-197999 (chosen 15 December 2026). The app also meets Best Agents (rovo:agent and eight actions), Best app with MCP (rovo:mcp) and Best apps with Teamwork Graph integration.
 
 ## Tagline
 
