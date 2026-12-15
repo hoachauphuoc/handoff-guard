@@ -49,3 +49,7 @@ Every write goes through `src/store.ts`. One row per kind of key; `<project>` is
 ## Deletion
 
 Uninstalling the app removes its Forge storage. A project administrator can also export what the app holds for a project as JSON from the Decisions page, and delete it there; the administrator types the project key to confirm. The table above says what each covers. Export and delete find the records of work items the app holds, then ask Jira, as the administrator, which of them are in the project, open or done. Records of a work item that administrator cannot see, or of one deleted from Jira, stay until the app is uninstalled. Account IDs are kept in handoff records and in the activity list (the latest 300 events), and deleting one person's data on request is not supported; ask through the repository's GitHub issues, and do not post personal data there (issues are public). Dismissing a proposal deletes it; it may be proposed again.
+
+## Contact
+
+Questions about privacy or your data: write to the support address on the Atlassian Marketplace listing, or open an issue in this repository without personal data (issues are public). Security reports go to the security contact on the listing's Privacy and Security tab. See also [`SUPPORT.md`](../SUPPORT.md).
