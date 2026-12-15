@@ -1,6 +1,6 @@
 # Pilot protocol (not run yet)
 
-The measured pilot below has not been run. One early pilot user has tried the app: Camden Huffman, Litchfield Software (named with permission, 2026-12-15), on two scenarios, the due date moving after a Clear handoff and a transition blocked when an automation rule made it; a rerun after the Activity fix is planned, not done (`docs/DEVPOST.md`, "What's next"). That is feedback, not a measurement. This is the plan for a measured pilot, so that a result, when there is one, can be read without arguing about method. Nothing here is a finding.
+The measured pilot below has not been run. Early pilot users, named with permission: the first was Said Ben Naceur, an Atlassian Community Champion, who reviewed the Jira experience and the source code (`docs/READINESS.md`); Camden Huffman, Litchfield Software (2026-12-15), tried two scenarios, the due date moving after a Clear handoff and a transition blocked when an automation rule made it; a rerun after the Activity fix is planned, not done (`docs/DEVPOST.md`, "What's next"). That is feedback, not a measurement. This is the plan for a measured pilot, so that a result, when there is one, can be read without arguing about method. Nothing here is a finding.
 
 ## Question
 

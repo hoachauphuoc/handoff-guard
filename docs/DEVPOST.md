@@ -22,7 +22,7 @@ With one account, three minutes show a read-back refused, then accepted with a p
 Software teams whose Jira work items change owner while the work is still open: release work passed between engineers, on-call rotation, cover for someone on leave. The buyer we have in mind is an engineering manager or release owner.
 
 - **What it costs a team to start:** a project administrator records the decisions (by hand on the Decisions page, or by confirming what Rovo proposes from text the team already wrote), and a Jira admin adds the validator to the handoff transition. Senders and receivers then work in the panel. Nothing here has been timed with a real team yet.
-- **Who would pay (a hypothesis):** see "What's next". No customer has been asked about price. Outside feedback so far, from people who agreed to be named: Said Ben Naceur, an Atlassian Community Champion, reviewed the Jira experience and the source code (eight points, each with what was done, in `docs/READINESS.md`); Camden Huffman, Litchfield Software, is our first pilot user (see "What's next"). The structured outside user test (`docs/USER-TEST.md`) has not been run. An outside reviewer has read the code, the docs and CI, and watched a draft of the video (`docs/READINESS.md`); that is a review, not use of the app.
+- **Who would pay (a hypothesis):** see "What's next". No customer has been asked about price. Outside feedback so far, from people who agreed to be named: Said Ben Naceur, an Atlassian Community Champion and our first pilot user, reviewed the Jira experience and the source code (eight points, each with what was done, in `docs/READINESS.md`); Camden Huffman, Litchfield Software, is a pilot user (see "What's next"). The structured outside user test (`docs/USER-TEST.md`) has not been run. An outside reviewer has read the code, the docs and CI, and watched a draft of the video (`docs/READINESS.md`); that is a review, not use of the app.
 
 ## The problem
 
@@ -79,7 +79,7 @@ Forge (UI Kit, resolvers, Forge storage), a pure TypeScript rule core with no Fo
 
 ## What's next
 
-First pilot user: Camden Huffman, Litchfield Software. Camden tried two scenarios, the due date moving after a Clear handoff and a transition made by an automation rule being blocked. After that, every gate refusal is written to the project's Activity, so a refusal of an automation rule's transition is seen; Camden called this "exactly what was missing". Camden plans to rerun both scenarios; that rerun has not happened yet.
+Pilot user Camden Huffman, Litchfield Software, tried two scenarios, the due date moving after a Clear handoff and a transition made by an automation rule being blocked. After that, every gate refusal is written to the project's Activity, so a refusal of an automation rule's transition is seen; Camden called this "exactly what was missing". Camden plans to rerun both scenarios; that rerun has not happened yet.
 
 Next, a measured pilot with one release team (the plan, with its baseline, sample size and stop conditions, is `docs/PILOT.md`). None of this is measured yet.
 
