@@ -148,6 +148,17 @@ Said Ben Naceur, an Atlassian Community Champion, reviewed the Jira experience a
 | Rovo actions declared GET while some store drafts or proposals | Kept, on purpose: nothing changes in Jira and nothing stored binds until a person confirms it (`docs/SECURITY.md`, README "Rovo MCP server"). CREATE would make Rovo ask before writing a draft that binds nothing |
 | The Data Security & Privacy link did not open | Fixed on 2026-12-15 in the developer console: the privacy policy link on the install page was a private Claude Artifact and now points to `docs/PRIVACY.md` on GitHub, which opens without signing in. The install link itself did not change |
 
+## Outside feedback, as it arrived
+
+Only feedback that was received is listed; a person is named only with their permission.
+
+| Date | From | What they raised | What was done |
+|---|---|---|---|
+| 2026-12-15 | Said Ben Naceur, Atlassian Community Champion (named with permission) | Eight points from the Jira experience and the source code | See the section above; fixes on production 3.79.0 |
+| 2026-12-15 | The maker of other Jira and Confluence apps, on LinkedIn (not named; permission not asked yet) | Does the gate re-check at transition time or trust a stored Clear? A transition made by an automation rule is refused out of sight, in the rule's audit log | Re-check: already so, now pinned by a test (317519a). Automation: every refusal is written to Activity and shown on the panel (35ce2c1), seen on production 3.80.0 on MOBL-53 |
+
+Two more people said they would try the app; nothing is recorded here until their notes arrive.
+
 ## Not tried
 
 - Three or more people on one work item (two accounts only).
