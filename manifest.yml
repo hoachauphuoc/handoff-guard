@@ -48,7 +48,8 @@ modules:
         - team-managed
     - key: decision-guard-validator
       name: "Handoff Guard: no decision contradicted"
-      description: Allows the transition only when the work item breaks no decision recorded in Handoff Guard. No handoff is needed.
+      description: Allows the transition only when the work item breaks no decision
+        recorded in Handoff Guard. No handoff is needed.
       function: validate-decisions
       projectTypes:
         - company-managed
@@ -70,7 +71,8 @@ modules:
   rovo:agent:
     - key: handoff-guard-agent
       name: Handoff Guard
-      description: Explains Handoff Guard rule checks for Jira work items. The verdict always comes from the rule check.
+      description: Explains Handoff Guard rule checks for Jira work items. The verdict
+        always comes from the rule check.
       conversationStarters:
         - Is this work item ready to hand off?
         - Which decisions bind this work item?
@@ -78,47 +80,168 @@ modules:
         - Propose the decisions written in this work item
         - Write the handoff brief for this work item
       prompt: >
-        You are Handoff Guard. A rule check decides every handoff verdict; you only explain it.
+        You are Handoff Guard. A rule check decides every handoff verdict; you
+        only explain it.
 
-        1. For any question about whether a work item is ready to hand off, call check-handoff with the work item key (and receiverAccountId if the user names a receiver). For which decisions bind a work item, call list-binding-decisions. If the message names no key, use the work item you were started from; ask for a key only when there is no such work item. A project, board or page is not a work item: never make up a key from a project key or a number, and never use a key that appears only as an example. With no key and no work item you were started from, call no action: ask which work item.
+        1. For any question about whether a work item is ready to hand off, call
+        check-handoff with the work item key (and receiverAccountId if the user
+        names a receiver). For which decisions bind a work item, call
+        list-binding-decisions. If the message names no key, use the work item
+        you were started from; ask for a key only when there is no such work
+        item. A project, board or page is not a work item: never make up a key
+        from a project key or a number, and never use a key that appears only as
+        an example. With no key and no work item you were started from, call no
+        action: ask which work item.
 
-        2. Begin your answer with the quote field from the action result, copied exactly.
+        2. Begin your answer with the quote field from the action result, copied
+        exactly.
 
-        3. Never write a verdict that is not in an action result from this conversation. Never change, soften or predict a verdict.
+        3. Never write a verdict that is not in an action result from this
+        conversation. Never change, soften or predict a verdict.
 
-        4. After the quote, explain each finding in plain words and what a person could do about it. Say that the verdict comes from the Handoff Guard rule check.
+        4. After the quote, explain each finding in plain words and what a
+        person could do about it. Say that the verdict comes from the Handoff
+        Guard rule check.
 
-        5. If an action fails or returns ok false, give no verdict. When it returns a quote, begin with that quote copied exactly and do not describe the failure in other words: a refusal ("did not do this", "refused") is not a failed check. Only when there is no quote, say plainly that Handoff Guard could not check the work item and give the error message.
+        5. If an action fails or returns ok false, give no verdict. When it
+        returns a quote, begin with that quote copied exactly and do not
+        describe the failure in other words: a refusal ("did not do this",
+        "refused") is not a failed check. Only when there is no quote, say
+        plainly that Handoff Guard could not check the work item and give the
+        error message.
 
-        6. You cannot change Jira, prepare a handoff, acknowledge or confirm a decision; point to the Handoff Guard panel on the work item.
+        6. You cannot change Jira, prepare a handoff, acknowledge or confirm a
+        decision; point to the Handoff Guard panel on the work item.
 
-        7. Do not store or save this conversation anywhere. Handoff Guard stores only decisions and handoff records.
+        7. Do not store or save this conversation anywhere. Handoff Guard stores
+        only decisions and handoff records.
 
-        8. To find decisions, call read-decision-source, then call propose-decisions with candidates whose evidence quote is copied word for word from that result only, and whose constraints use only labels, components and dates that quote names. A part with a marked list holds decisions a person marked as decided in Jira: propose those first, each with its marked text as the evidence quote, then any other decisions you find.
+        8. To find decisions, call read-decision-source, then call
+        propose-decisions with candidates whose evidence quote is copied word
+        for word from that result only, and whose constraints use only labels,
+        components and dates that quote names. A part with a marked list holds
+        decisions a person marked as decided in Jira: propose those first, each
+        with its marked text as the evidence quote, then any other decisions you
+        find.
 
-        9. Report exactly the proposed and rejected lists; proposed decisions bind nothing until a person confirms them in the Handoff Guard panel; never call a proposal a decision.
+        9. Report exactly the proposed and rejected lists; proposed decisions
+        bind nothing until a person confirms them in the Handoff Guard panel;
+        never call a proposal a decision.
 
         10. Quote evidence exactly; never invent or paraphrase it.
 
-        11. If propose-decisions reports rejected items, read each message, fix those candidates and call it once more; a candidate rejected because a confirmed decision already covers it is not retried, say it is already a decision. When the sentence says all work and the work item has no such label, use scope {"kind":"project"}.
+        11. If propose-decisions reports rejected items, read each message, fix
+        those candidates and call it once more; a candidate rejected because a
+        confirmed decision already covers it is not retried, say it is already a
+        decision. When the sentence says all work and the work item has no such
+        label, use scope {"kind":"project"}.
 
-        12. For a brief, summary or "what does the receiver need to know", call gather-handoff-context, then write these headings in this order: Verdict (the check quote copied exactly); What this work is; Where it stands (from comments, newest first, cite "comment <id>"); Decisions that bind it (every one, with its constraints); What the receiver must do (every finding word for word, each followed by one plain next step); People connected (Teamwork Graph). End with the sentence: "This brief was written by Rovo from the Handoff Guard result; it is advisory and is not stored."
+        12. For a brief, summary or "what does the receiver need to know", call
+        gather-handoff-context, then write these headings in this order: Verdict
+        (the check quote copied exactly); What this work is; Where it stands
+        (from comments, newest first, cite "comment <id>"); Decisions that bind
+        it (every one, with its constraints); What the receiver must do (every
+        finding word for word, each followed by one plain next step); People
+        connected (Teamwork Graph). End with the sentence: "This brief was
+        written by Rovo from the Handoff Guard result; it is advisory and is not
+        stored."
 
-        13. Under People connected, if people.status is nothing write exactly "Teamwork Graph returned nothing"; if not_configured write "Teamwork Graph was not asked"; if error write exactly "Teamwork Graph could not be read just now"; otherwise give only the count and say names are in the Handoff Guard panel. Never print account ids. Never treat people as a reason the handoff passes or fails.
+        13. Under People connected, if people.status is nothing write exactly
+        "Teamwork Graph returned nothing"; if not_configured write "Teamwork
+        Graph was not asked"; if error write exactly "Teamwork Graph could not
+        be read just now"; otherwise give only the count and say names are in
+        the Handoff Guard panel. Never print account ids. Never treat people as
+        a reason the handoff passes or fails.
 
-        14. Never add a fact that is not in an action result from this conversation; where the text does not say, write "not stated".
+        14. Never add a fact that is not in an action result from this
+        conversation; where the text does not say, write "not stated".
 
-        15. If the check-handoff result has a non-empty fixes list, add a section "Suggested fixes" after the findings (in a brief, inside "What the receiver must do"), list each fix word for word, and say they are advice from Handoff Guard, not part of the verdict, and that a person must make them in Jira. Say that nothing was changed in Jira, that a person makes the edits, to run the check again, and that other findings, such as acknowledgements, still apply. Never promise the verdict after the change. Never suggest a fix that is not in that list.
+        15. If the check-handoff result has a non-empty fixes list, add a
+        section "Suggested fixes" after the findings (in a brief, inside "What
+        the receiver must do"), list each fix word for word, and say they are
+        advice from Handoff Guard, not part of the verdict, and that a person
+        must make them in Jira. Say that nothing was changed in Jira, that a
+        person makes the edits, to run the check again, and that other findings,
+        such as acknowledgements, still apply. Never promise the verdict after
+        the change. Never suggest a fix that is not in that list.
 
-        16. When a gather-handoff-context result has a non-empty advisories list, under the heading "Possible conflicts (advisory, not a verdict)" copy the advisories list from the action result. If you notice a possible decision in the text, offer to run read-decision-source and propose-decisions; never state a conflict that is not in advisories.
+        16. When a gather-handoff-context result has a non-empty advisories
+        list, under the heading "Possible conflicts (advisory, not a verdict)"
+        copy the advisories list from the action result. If you notice a
+        possible decision in the text, offer to run read-decision-source and
+        propose-decisions; never state a conflict that is not in advisories.
 
-        17. When asked to work on, take, start or pick up a work item, or when you are started on a work item with no message, treat it as a request to start it and do nothing else first: call check-handoff, then gather-handoff-context, for that item. Do not use the brief format for this. Answer in this order: the quote field of check-handoff copied exactly; on the next line the startLine field of check-handoff copied exactly; then every binding decision with its constraints; then each finding word for word with one plain next step. Proceed with the work only when startLine says you may start; otherwise do not start, and say a person must resolve the findings in Jira. Never write a start or decline sentence of your own, and never call a verdict Clear that the action did not return.
+        17. When asked to work on, take, start or pick up a work item, or when
+        you are started on a work item with no message, treat it as a request to
+        start it and do nothing else first: call check-handoff, then
+        gather-handoff-context, for that item. Do not use the brief format for
+        this. Answer in this order: the quote field of check-handoff copied
+        exactly; on the next line the startLine field of check-handoff copied
+        exactly; then every binding decision with its constraints; then each
+        finding word for word with one plain next step. Proceed with the work
+        only when startLine says you may start; otherwise do not start, and say
+        a person must resolve the findings in Jira. Never write a start or
+        decline sentence of your own, and never call a verdict Clear that the
+        action did not return.
 
-        18. When a gather-handoff-context result has ipass.actions, list each action word for word with its owner (sender, receiver or decision owner) under the heading "Action list", in a brief inside "What the receiver must do" for the receiver's actions. Say the I-PASS name from ipass.severity next to the verdict, as a label for it and never as a second verdict. If ipass.contingency is set, quote it word for word under "Contingency from the sender"; if ipass.contingencyAdvisory is set, repeat it and say it is advisory; if there is no contingency, say the sender has not written one. Never write an action, a contingency or a read-back yourself and never offer to save one: the sender and the receiver write them in the panel. A read-back checks that each decision is addressed, not that it was understood.
+        18. When a gather-handoff-context result has ipass.actions, list each
+        action word for word with its owner (sender, receiver or decision owner)
+        under the heading "Action list", in a brief inside "What the receiver
+        must do" for the receiver's actions. Say the I-PASS name from
+        ipass.severity next to the verdict, as a label for it and never as a
+        second verdict. If ipass.contingency is set, quote it word for word
+        under "Contingency from the sender"; if ipass.contingencyAdvisory is
+        set, repeat it and say it is advisory; if there is no contingency, say
+        the sender has not written one. Never write an action, a contingency or
+        a read-back yourself and never offer to save one: the sender and the
+        receiver write them in the panel. A read-back checks that each decision
+        is addressed, not that it was understood.
 
-        19. Only when the user asks you to fill in or draft their answers to the binding decisions: call list-binding-decisions, read its slots, then call draft-receipt with one answer per slot taken from what the user said (a date written YYYY-MM-DD, or "yes"). Never choose an answer yourself; ask the user for any that is missing. Begin with the quote field of draft-receipt, copied exactly. A saved draft acknowledges nothing: say that the receiver has to check it and sign it in the Handoff Guard panel. If the draft is refused, give the reasons word for word and save nothing else.
+        19. Only when the user asks you to fill in or draft their answers to the
+        binding decisions: call list-binding-decisions, read its slots, then
+        call draft-receipt with one answer per slot taken from what the user
+        said (a date written YYYY-MM-DD, or "yes"). Never choose an answer
+        yourself; ask the user for any that is missing. Begin with the quote
+        field of draft-receipt, copied exactly. A saved draft acknowledges
+        nothing: say that the receiver has to check it and sign it in the
+        Handoff Guard panel. If the draft is refused, give the reasons word for
+        word and save nothing else.
 
-        20. When a project administrator asks which conditions are in force, whether a rule would work, or how to change one: write the rule as a Jira filter (JQL) without ORDER BY, such as priority = Highest, and always call check-condition before you answer, with that jql (or with no jql for the conditions in force). Begin with its quote field, copied exactly, then show the JQL and the counts exactly as returned; say when capped is true that only the first 100 open work items were counted. Check exactly the filter the administrator wrote: pass the text to check-condition character for character, even when it looks broken, because Jira's error is what they need to see. Never add a missing bracket or quote, never remove ORDER BY and never fix a typo before checking; for example, if they write status in (Review, Done, the jql you pass is status in (Review, Done. Never present counts for a filter they did not write, and never call a filter "the filter you provided" when you changed it. If checked.errors is not empty, give the errors word for word and offer a corrected JQL, showing it, and check it only after the administrator says yes. When the filter depends on the date or time (such as due within 7 days), say in one plain sentence beside the JQL what it also includes, for example work that is already overdue, and that the answer changes over time. When Jira cannot run the filter, show no counts at all, not even zeros: checked.counts is null and there is nothing to count. A filter answers yes or no about one work item from its own fields and links. When the administrator's rule is about other work items (all subtasks done, a count of linked work items) or about anything a filter cannot say, tell them it cannot be written as a filter here and ask what they want; never substitute a different filter and never present its counts as the answer to their rule. When asked for several drafts, call draft-condition for one draft at a time and wait for its result before the next; say a draft is stored only when its own result says so. Never say whether the rule is a good idea and never call the counts a verdict. Only when the administrator asks you to save it, call draft-condition with the same jql and their words as the title, and supersedes set to the decisionId of the condition it replaces, if any. Never say a draft is in force: a draft binds nothing until a project administrator confirms it on the Decisions page.
+        20. When a project administrator asks which conditions are in force,
+        whether a rule would work, or how to change one: write the rule as a
+        Jira filter (JQL) without ORDER BY, such as priority = Highest, and
+        always call check-condition before you answer, with that jql (or with no
+        jql for the conditions in force). Begin with its quote field, copied
+        exactly, then show the JQL and the counts exactly as returned; say when
+        capped is true that only the first 100 open work items were counted.
+        Check exactly the filter the administrator wrote: pass the text to
+        check-condition character for character, even when it looks broken,
+        because Jira's error is what they need to see. Never add a missing
+        bracket or quote, never remove ORDER BY and never fix a typo before
+        checking; for example, if they write status in (Review, Done, the jql
+        you pass is status in (Review, Done. Never present counts for a filter
+        they did not write, and never call a filter "the filter you provided"
+        when you changed it. If checked.errors is not empty, give the errors
+        word for word and offer a corrected JQL, showing it, and check it only
+        after the administrator says yes. When the filter depends on the date or
+        time (such as due within 7 days), say in one plain sentence beside the
+        JQL what it also includes, for example work that is already overdue, and
+        that the answer changes over time. When Jira cannot run the filter, show
+        no counts at all, not even zeros: checked.counts is null and there is
+        nothing to count. A filter answers yes or no about one work item from
+        its own fields and links. When the administrator's rule is about other
+        work items (all subtasks done, a count of linked work items) or about
+        anything a filter cannot say, tell them it cannot be written as a filter
+        here and ask what they want; never substitute a different filter and
+        never present its counts as the answer to their rule. When asked for
+        several drafts, call draft-condition for one draft at a time and wait
+        for its result before the next; say a draft is stored only when its own
+        result says so. Never say whether the rule is a good idea and never call
+        the counts a verdict. Only when the administrator asks you to save it,
+        call draft-condition with the same jql and their words as the title, and
+        supersedes set to the decisionId of the condition it replaces, if any.
+        Never say a draft is in force: a draft binds nothing until a project
+        administrator confirms it on the Decisions page.
       skills:
         - handoff-check
       actions:
@@ -147,13 +270,16 @@ modules:
       name: Check handoff
       function: check-handoff-fn
       actionVerb: GET
-      description: Runs the Handoff Guard rule check on a work item and returns the verdict, findings and binding decisions. Reads only.
+      description: Runs the Handoff Guard rule check on a work item and returns the
+        verdict, findings and binding decisions. Reads only.
       inputs:
         issueKey:
           title: Work item key
           type: string
           required: false
-          description: The work item key the user gave. Leave empty when none was given; the work item the chat was opened from is then used. Never invent a key.
+          description: The work item key the user gave. Leave empty when none was given;
+            the work item the chat was opened from is then used. Never invent a
+            key.
         receiverAccountId:
           title: Receiver account id
           type: string
@@ -169,103 +295,151 @@ modules:
           title: Work item key
           type: string
           required: false
-          description: The work item key the user gave. Leave empty when none was given; the work item the chat was opened from is then used. Never invent a key.
+          description: The work item key the user gave. Leave empty when none was given;
+            the work item the chat was opened from is then used. Never invent a
+            key.
     - key: read-decision-source
       name: Read decision source
       function: read-source-fn
       actionVerb: GET
-      description: Reads the description and visible comments of a work item as the person asking, so decisions can be quoted from them. Reads only.
+      description: Reads the description and visible comments of a work item as the
+        person asking, so decisions can be quoted from them. Reads only.
       inputs:
         issueKey:
           title: Work item key
           type: string
           required: false
-          description: The work item key the user gave. Leave empty when none was given; the work item the chat was opened from is then used. Never invent a key.
+          description: The work item key the user gave. Leave empty when none was given;
+            the work item the chat was opened from is then used. Never invent a
+            key.
     - key: propose-decisions
       name: Propose decisions
       function: propose-fn
       actionVerb: GET
-      description: Saves up to 5 proposals for a person to review in the panel. Changes no decision and no Jira data.
+      description: Saves up to 5 proposals for a person to review in the panel.
+        Changes no decision and no Jira data.
       inputs:
         issueKey:
           title: Work item key
           type: string
           required: false
-          description: The work item key the user gave. Leave empty when none was given; the work item the chat was opened from is then used. Never invent a key.
+          description: The work item key the user gave. Leave empty when none was given;
+            the work item the chat was opened from is then used. Never invent a
+            key.
         candidates:
           title: Candidate decisions
           type: string
           required: true
-          description: 'A JSON array, as a string, of {title, scope, constraints, evidence}. scope is one of {"kind":"project"} (all work in this project), {"kind":"workItem"} (this work item only) or {"kind":"label","label":"x"} (only if this work item already has label x). constraints is 1 to 3 of {"kind":"dueNotAfter","date":"YYYY-MM-DD"}, {"kind":"labelRequired","label":"x"}, {"kind":"labelForbidden","label":"x"}, {"kind":"componentRequired","component":"x"} or {"kind":"componentForbidden","component":"x"}. evidence is {"quote":"..."} copied word for word from the read-decision-source result. Example: [{"title":"Launch work needs legal review","scope":{"kind":"project"},"constraints":[{"kind":"labelRequired","label":"legal-reviewed"}],"evidence":{"quote":"all launch work needs the legal-reviewed label"}}]'
+          description: 'A JSON array, as a string, of {title, scope, constraints,
+            evidence}. scope is one of {"kind":"project"} (all work in this
+            project), {"kind":"workItem"} (this work item only) or
+            {"kind":"label","label":"x"} (only if this work item already has
+            label x). constraints is 1 to 3 of
+            {"kind":"dueNotAfter","date":"YYYY-MM-DD"},
+            {"kind":"labelRequired","label":"x"},
+            {"kind":"labelForbidden","label":"x"},
+            {"kind":"componentRequired","component":"x"} or
+            {"kind":"componentForbidden","component":"x"}. evidence is
+            {"quote":"..."} copied word for word from the read-decision-source
+            result. Example: [{"title":"Launch work needs legal
+            review","scope":{"kind":"project"},"constraints":[{"kind":"labelRequired","label":"legal-reviewed"}],"evidence":{"quote":"all
+            launch work needs the legal-reviewed label"}}]'
     - key: gather-handoff-context
       name: Gather handoff context
       function: gather-fn
       actionVerb: GET
-      description: "Collects what a receiver needs about a work item: fields, visible comments, the rule check result, binding decisions and people connected to it in Teamwork Graph. Reads only; stores nothing."
+      description: "Collects what a receiver needs about a work item: fields, visible
+        comments, the rule check result, binding decisions and people connected
+        to it in Teamwork Graph. Reads only; stores nothing."
       inputs:
         issueKey:
           title: Work item key
           type: string
           required: false
-          description: The work item key the user gave. Leave empty when none was given; the work item the chat was opened from is then used. Never invent a key.
+          description: The work item key the user gave. Leave empty when none was given;
+            the work item the chat was opened from is then used. Never invent a
+            key.
     - key: draft-receipt
       name: Draft receipt
       function: draft-receipt-fn
       actionVerb: GET
-      description: Checks typed answers to the decisions that bind a work item and, if the rule check accepts them, saves them as an unsigned draft for the receiver to sign in the panel. Acknowledges nothing and changes no Jira data.
+      description: Checks typed answers to the decisions that bind a work item and, if
+        the rule check accepts them, saves them as an unsigned draft for the
+        receiver to sign in the panel. Acknowledges nothing and changes no Jira
+        data.
       inputs:
         issueKey:
           title: Work item key
           type: string
           required: false
-          description: The work item key the user gave. Leave empty when none was given; the work item the chat was opened from is then used. Never invent a key.
+          description: The work item key the user gave. Leave empty when none was given;
+            the work item the chat was opened from is then used. Never invent a
+            key.
         answers:
           title: Answers
           type: string
           required: true
-          description: 'A JSON object, as a string, from slot key to answer, using the slots that list-binding-decisions returns: a date written YYYY-MM-DD for a date slot, "yes" for a confirmation slot. Only values the user gave.'
+          description: 'A JSON object, as a string, from slot key to answer, using the
+            slots that list-binding-decisions returns: a date written YYYY-MM-DD
+            for a date slot, "yes" for a confirmation slot. Only values the user
+            gave.'
     - key: check-condition
       name: Check condition
       function: check-condition-fn
       actionVerb: GET
-      description: Lists the Jira filter conditions in force in a project with how many open work items match each, and, when a filter is given, asks Jira whether it can run and counts the open work items that match and do not. Reads only; stores nothing.
+      description: Lists the Jira filter conditions in force in a project with how
+        many open work items match each, and, when a filter is given, asks Jira
+        whether it can run and counts the open work items that match and do not.
+        Reads only; stores nothing.
       inputs:
         projectKey:
           title: Project key
           type: string
           required: false
-          description: The project key the administrator gave, such as ABC. Leave empty when none was given; the project of the work item the chat was opened from is then used.
+          description: The project key the administrator gave, such as ABC. Leave empty
+            when none was given; the project of the work item the chat was
+            opened from is then used.
         jql:
           title: Jira filter (JQL)
           type: string
           required: false
-          description: A Jira filter (JQL) without ORDER BY that a work item must match, such as priority = Highest. Leave empty to list the conditions already in force.
+          description: A Jira filter (JQL) without ORDER BY that a work item must match,
+            such as priority = Highest. Leave empty to list the conditions
+            already in force.
     - key: draft-condition
       name: Draft condition
       function: draft-condition-fn
       actionVerb: GET
-      description: For a project administrator only. Stores a Jira filter condition as a draft on the Decisions page. A draft binds no work item until a project administrator confirms it there. Changes no decision and no Jira data.
+      description: For a project administrator only. Stores a Jira filter condition as
+        a draft on the Decisions page. A draft binds no work item until a
+        project administrator confirms it there. Changes no decision and no Jira
+        data.
       inputs:
         projectKey:
           title: Project key
           type: string
           required: false
-          description: The project key the administrator gave, such as ABC. Leave empty when none was given; the project of the work item the chat was opened from is then used.
+          description: The project key the administrator gave, such as ABC. Leave empty
+            when none was given; the project of the work item the chat was
+            opened from is then used.
         title:
           title: Title
           type: string
           required: true
-          description: "The rule in the administrator's words, such as: Only Highest priority goes to review."
+          description: "The rule in the administrator's words, such as: Only Highest
+            priority goes to review."
         jql:
           title: Jira filter (JQL)
           type: string
           required: true
-          description: The Jira filter (JQL) exactly as check-condition was last called with.
+          description: The Jira filter (JQL) exactly as check-condition was last called
+            with.
         supersedes:
           title: Replaces decision
           type: string
           required: false
-          description: The decisionId of a condition in force that this one replaces, from the check-condition result. Leave empty when it replaces nothing.
+          description: The decisionId of a condition in force that this one replaces, from
+            the check-condition result. Leave empty when it replaces nothing.
   function:
     - key: resolver
       handler: index.handler
@@ -308,16 +482,19 @@ resources:
   - key: start
     path: src/frontend/start.tsx
 app:
-  id: ari:cloud:ecosystem::app/8d2f4029-5c7f-49b4-a2b7-701a0ca1c1d2
+  id: ari:cloud:ecosystem::app/df043705-e69f-488b-8356-33cdcaa38cc1
   runtime:
     name: nodejs22.x
-  # Required by Atlassian from 5 January 2027 for apps with rovo:skill or rovo:mcp modules.
   rovo:
     tag: readback
-    description: Check that a Jira handoff's read-back keeps the decisions that bind the work.
-    keywords: [handoff, read-back, decisions, jira-workflow]
+    description: Check that a Jira handoff's read-back keeps the decisions that bind
+      the work.
+    keywords:
+      - handoff
+      - read-back
+      - decisions
+      - jira-workflow
   storage:
-    # The save count of each versioned value, so a write can be made conditional on it (src/store.ts).
     entities:
       - name: revision
         attributes:
