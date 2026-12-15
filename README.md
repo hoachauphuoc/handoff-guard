@@ -34,6 +34,27 @@ That refusal is the point of the app: the receiver restates each decision, and p
 2. Open a work item, click the apps icon under the summary (tooltip "View app actions") and choose **Handoff Guard**. The panel opens on one card, "Your next step"; **Show everything** shows the rest, including a guide with three paths: "New to this project", "Handing over this work" (the default) and "Leaving the project". A step-by-step path of about 10 minutes, with the exact read-backs to type, is in `docs/TESTING.md`. One account is enough to see a refusal and an accepted read-back; reaching Clear needs a second user as receiver.
 3. Teamwork Graph needs no setup from you. If it returns nothing, was not asked, or could not be read (one retry, then the app says so), the app says which, and no rule depends on it.
 
+## Claims, and where to check them
+
+Each claim names the code that makes it true and the test that fails if it stops being true. `npm test` runs them all.
+
+| Claim | Code | Test |
+|---|---|---|
+| Plain code decides the verdict; no model, network or clock is involved | `src/rules/checkHandoff.ts` | `tests/boundaries.test.ts`: "src/rules is pure: no Forge, network, clock or randomness" |
+| A Clear verdict never carries a finding | `src/rules/checkHandoff.ts` | `tests/checkHandoff.test.ts`: "never returns clear together with a finding" |
+| A read-back that names a date after the limit is refused, with the code's reason | `src/handoff/teachback.ts` | `tests/teachback.test.ts`: "refuse a date later than a date limit and accept an earlier one" |
+| The model only explains a refusal; it never decides | `src/handoff/explain.ts` | `tests/teachback.test.ts`: "quotes the read-back and gives the code's reasons, never asks the model to decide" |
+| The workflow gate checks again at every transition, so a due date moved after Clear holds it | `src/validator.ts`, `src/handoff/drift.ts` | `tests/validator.test.ts`: "checks again at transition time: a due date moved after Clear holds the transition, even inside the limit" |
+| The gate refuses when it cannot check | `src/validator.ts` | `tests/validator.test.ts`: "fails closed when requestJira throws" |
+| Every gate refusal is written to Activity, so an automation rule's refusal is seen | `src/validator.ts`, `src/audit.ts` | `tests/validator.test.ts`: "records each refusal in the project's activity, with no person and no text" |
+| A person who is not a project administrator cannot change decisions, rules or project data | `src/resolvers/index.ts` | `tests/resolvers.test.ts`: "%s refuses a person who is not a project administrator and writes nothing" |
+| A Rovo draft binds nothing until a person confirms it | `src/actions/conditions.ts` | `tests/condition-actions.test.ts`: "stores a draft that binds nothing" |
+| Over MCP the caller comes from the platform, not from what the client sends | `src/actions/core.ts` | `tests/actions.test.ts`: "prefers the platform's fields over what the payload names" |
+| No chat is stored; only `src/store.ts` writes, and only the records `docs/PRIVACY.md` lists | `src/store.ts` | `tests/boundaries.test.ts`: "only src/store.ts writes to Forge storage, and only the records the privacy notes list (no chat)" |
+| The scopes are exactly the table below, and nothing leaves Atlassian | `manifest.yml` | `tests/marketplace.test.ts`: "are exactly the scopes in the README table", "have no external egress" |
+| A failed Teamwork Graph read is named as a failed read | `src/actions/core.ts` | `tests/actions.test.ts`: "names a failing graph call as a failed read, keeps the brief and hides the cause" |
+| The measured figures come from `npm run measure` only | `scripts/measure.ts` | run `npm run measure`; `scripts/check.ps1` runs it on every check |
+
 ## Bounce autopsy and extra checks
 
 On the Decisions page, **Look for bounced handoffs** reads the Jira history of the project's work items changed in the last 60 days that have a stored handoff. A handoff counts when it was Clear at the receiver's last acknowledgement; it bounced when, within 7 days, the work item went back to the sender or left a Done status. For the bounced ones the page counts what the stored handoff lacked, from a fixed list, next to the same count for the handoffs that did not bounce. It is a count, not proof of a cause, and no model takes part.
