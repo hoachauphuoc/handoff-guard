@@ -84,7 +84,7 @@ Sizes are rough solo days. "Existing" = what we already have.
 - **Why nobody does it:** Automation rules fire per item; no rollup of handoff health (unverified).
 - **Modules:** `jira:projectPage`, existing resolvers, optional Rovo agent action "what is at risk this week".
 - **Principles:** Ranking is code (age, missing items, binding decisions), Rovo summarizes the list.
-- **Size / risk:** 3 days; low risk; strongest on Design and Potential Impact, weak on Innovation. Spike first: query cost with 200+ handoffs in storage.
+- **Size / risk:** 3 days; low risk; strongest on Design and Potential Impact, weak on Innovation/Idea. Spike first: query cost with 200+ handoffs in storage.
 - **Video scene:** One screen: 14 handoffs, 3 red; click one, see the exact missing item.
 
 ### 6. Incident shift handoff (JSM / on-call)
