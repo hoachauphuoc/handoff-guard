@@ -23,7 +23,7 @@ A Forge app for Jira. When a work item is handed to someone else, the receiver r
 | Technological Implementation | [`src/rules/checkHandoff.ts`](src/rules/checkHandoff.ts) decides the verdict in plain code; [`src/validator.ts`](src/validator.ts) is the workflow gate; [`manifest.yml`](manifest.yml) has the Jira panel, validator, Rovo agent, Rovo MCP server and Teamwork Graph reads; each claim with its test in [Claims, and where to check them](#claims-and-where-to-check-them) |
 | Design | [Try it in 3 minutes](#try-it-in-3-minutes); the issue panel [`src/frontend/index.tsx`](src/frontend/index.tsx); [Accessibility](#accessibility) |
 | Potential Impact | [Measurement](#measurement): 36 of 40 samples agree with labels decided by two paid human experts each; [`docs/READINESS.md`](docs/READINESS.md): the review by Said Ben Naceur (Atlassian Community Champion), each of his eight points with what was done |
-| Innovation | The receiver's read-back is refused by plain code when it contradicts a recorded decision; a model only explains ([`src/handoff/teachback.ts`](src/handoff/teachback.ts)) |
+| Innovation/Idea | The receiver's read-back is refused by plain code when it contradicts a recorded decision; a model only explains ([`src/handoff/teachback.ts`](src/handoff/teachback.ts)) |
 | Presentation | [Demo video (4:11)](https://youtu.be/sn2UKksops0), chapters labelled by criterion; testing path in [`docs/TESTING.md`](docs/TESTING.md) |
 
 ## Try it in 3 minutes
