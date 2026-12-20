@@ -440,7 +440,7 @@ const App = () => {
           </Button>
           {practiceNote && <Text>{practiceNote}</Text>}
           {practice?.accepted && (
-            <SectionMessage appearance="success" title="Would be accepted">
+            <SectionMessage appearance="information" title="No contradiction in the read-back">
               <Text>{PRACTICE_READBACK_ACCEPTED}</Text>
             </SectionMessage>
           )}

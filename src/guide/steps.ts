@@ -51,7 +51,7 @@ export const PRACTICE_READBACK_HOW =
   "Try it alone: say what you would do about each decision that binds this work item, naming it by its title. A read-back that contradicts a decision, such as a later date, is refused.";
 export const PRACTICE_READBACK_BUTTON = "Try a read-back (practice, nothing is saved)";
 export const PRACTICE_READBACK_ACCEPTED =
-  "No contradiction found in the dates, labels and components the code reads. Practice only: nothing is saved. In a real handoff the receiver's read-back gets this same check.";
+  "The code compares dates, labels and components only. This is not the verdict: see the verdict below. Practice only: nothing is saved. In a real handoff the receiver's read-back gets this same check.";
 export const PRACTICE_WOULD_BE =
   "Practice verdict, nothing saved: if a second person had sent this read-back as your receiver, the rule check would give";
 export const PRACTICE_REAL = "A real handoff needs a second person: you cannot be your own receiver.";
