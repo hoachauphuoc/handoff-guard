@@ -160,8 +160,9 @@ Only feedback that was received is listed; a person is named only with their per
 |---|---|---|---|
 | 2026-12-15 | Said Ben Naceur, Atlassian Community Champion (named with permission; first pilot user) | Eight points from the Jira experience and the source code | See the section above; fixes on production 3.79.0 |
 | 2026-12-15 | Camden Huffman, Litchfield Software, maker of other Jira and Confluence apps, on LinkedIn (named with permission, 2026-12-15; pilot user) | Does the gate re-check at transition time or trust a stored Clear? A transition made by an automation rule is refused out of sight, in the rule's audit log | Re-check: already so, now pinned by a test (317519a). Automation: every refusal is written to Activity and shown on the panel (35ce2c1), seen on production 3.80.0 on MOBL-53 |
+| 2026-12-20 | A tester on the judging copy, a site without Rovo, one account (not named) | Clean, contradicting and incomplete handoffs behaved as described. Paused at: a green "Would be accepted" above Needs info; no quick way to become a project administrator; about 15 seconds for the first check. No real handoff with a second account | The box now reads "No contradiction in the read-back" and is not green (51b1d3b); the refusal says a team-managed project you create makes you its administrator (8c6465a). The load time is not changed |
 
-Two more people said they would try the app; nothing is recorded here until their notes arrive.
+Others have said they would try the app; nothing is recorded here until their notes arrive.
 
 ## Not tried
 
