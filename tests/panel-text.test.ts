@@ -61,7 +61,7 @@ describe("practice read-back", () => {
   it("defines the practice read-back strings in the guide", () => {
     expect(stepsRaw).toContain('PRACTICE_READBACK_BUTTON = "Try a read-back (practice, nothing is saved)"');
     expect(stepsRaw).toContain(
-      `"No contradiction found in the dates, labels and components the code reads. Practice only: nothing is saved. In a real handoff the receiver's read-back gets this same check."`,
+      `"The code compares dates, labels and components only. This is not the verdict: see the verdict below. Practice only: nothing is saved. In a real handoff the receiver's read-back gets this same check."`,
     );
     expect(stepsRaw).toContain('PRACTICE_READBACK_REFUSED = "This read-back would be refused:"');
   });
