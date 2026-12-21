@@ -27,7 +27,7 @@ A short test with 3 to 5 people who use Jira and have no part in this project. I
 | 2 | "Open any work item and find Handoff Guard." | The panel is open below the description | Could not find the apps icon ("View app actions") |
 | 3 | "Get the app ready to use on this project." | "Load sample decisions (demo)" clicked, decisions listed | Read the help first; clicked something else first |
 | 4 | "Imagine you take over this work and promise to ship on 15 January 2027. Tell the app." | The practice read-back is refused with a reason | Typed somewhere else; did not understand the refusal |
-| 5 | "Now make a promise the app accepts." | "Would be accepted" shown | Needed "Fill an example"; needed a hint |
+| 5 | "Now make a promise the app accepts." | "No contradiction in the read-back" shown | Needed "Fill an example"; needed a hint |
 | 6 | "In one sentence, what does this app do?" | Answer written down word for word | — |
 
 After each task note: finished alone, finished with a hint, or not finished; and the minutes.
