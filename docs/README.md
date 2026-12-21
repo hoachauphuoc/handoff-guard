@@ -4,7 +4,7 @@
 
 | File | What it is |
 |---|---|
-| `TESTING.md` | The judges' path through the app in about 10 minutes, with the exact read-backs to type |
+| `TESTING.md` | The judges' path through the app, with the exact read-backs to type: a short path of about 5 minutes, then the full one of about 10 |
 | `screenshots/` | Fifteen frames from the demo video, one per step, with what each shows |
 | `handoff-guard-system.png` | One-picture overview of the flow and the verdicts, used at the top of the README |
 | `DEVPOST.md` | The submission text: what the app does, what was seen working and what was not. The copy here was brought up to date on 2026-12-10; the test steps are also in `TESTING.md` |

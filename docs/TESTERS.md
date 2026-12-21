@@ -19,13 +19,13 @@ Where such requests are normal: people you know first; then the Atlassian Commun
 > What I am asking: about 20 minutes. Install it on a test Jira site, not your work site (a free site is fine; you need to be its admin), follow six steps, then answer six questions by message or on a short call. Jira's install screen lists four permissions: View Jira issue data, Read work items via Teamwork Graph, Read Atlassian users via Teamwork Graph, and App Storage. It stores its own records in Atlassian-hosted storage and makes no calls outside Atlassian. You can uninstall it afterwards.
 >
 > Install link: [installation link]
-> Steps: [link to "Testing instructions" in docs/DEVPOST.md]
+> Steps: [link to docs/TESTING.md]
 >
 > Honest criticism is what helps. Thank you.
 
 ## What they do (ten minutes)
 
-Steps 1 to 6 of "Testing instructions (for judges)" in `docs/DEVPOST.md`. Tell them before they start that with one account the handoff ends Blocked because sender and receiver are the same person, so it does not look like a fault. Better, if you can: invite the tester as a second user to a test site of yours, so they are the receiver and the handoff can reach Clear.
+Steps 1 to 6 of "The full path" in `docs/TESTING.md`. Tell them before they start that with one account the handoff ends Blocked because sender and receiver are the same person, so it does not look like a fault. Better, if you can: invite the tester as a second user to a test site of yours, so they are the receiver and the handoff can reach Clear.
 
 ## Six questions
 
