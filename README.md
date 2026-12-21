@@ -22,7 +22,7 @@ A Forge app for Jira. When a work item is handed to someone else, the receiver r
 |---|---|
 | Technological Implementation | [`src/rules/checkHandoff.ts`](src/rules/checkHandoff.ts) decides the verdict in plain code; [`src/validator.ts`](src/validator.ts) is the workflow gate; [`manifest.yml`](manifest.yml) has the Jira panel, validator, Rovo agent, Rovo MCP server and Teamwork Graph reads; each claim with its test in [Claims, and where to check them](#claims-and-where-to-check-them) |
 | Design | [Try it in 3 minutes](#try-it-in-3-minutes); the issue panel [`src/frontend/index.tsx`](src/frontend/index.tsx); [Accessibility](#accessibility) |
-| Potential Impact | [Measurement](#measurement): 36 of 40 samples agree with labels decided by two paid human experts each; [`docs/READINESS.md`](docs/READINESS.md): the review by Said Ben Naceur (Atlassian Community Champion), each of his eight points with what was done |
+| Potential Impact | [Measurement](#measurement): 36 of 40 samples agree with labels decided by two paid human experts each; [`docs/READINESS.md`](docs/READINESS.md): outside trials and reviews by three named people (Said Ben Naceur, Atlassian Community Champion; Camden Huffman, Litchfield Software; Sam, maker of Modelpin for Jira), each point with what was done |
 | Innovation/Idea | The receiver's read-back is refused by plain code when it contradicts a recorded decision; a model only explains ([`src/handoff/teachback.ts`](src/handoff/teachback.ts)) |
 | Presentation | [Demo video (4:11)](https://youtu.be/sn2UKksops0), chapters labelled by criterion; testing path in [`docs/TESTING.md`](docs/TESTING.md) |
 
@@ -211,6 +211,8 @@ See `docs/PRIVACY.md` and `docs/SECURITY.md`. `docs/READINESS.md` records what w
 Said Ben Naceur (Atlassian Community Champion) reviewed the Jira experience and the source code in December 2026. What changed after his review, and what did not and why, is in `docs/READINESS.md` ("Community Champion review, 2026-12-15"). His closing words, quoted with permission: "Overall, I think Handoff Guard addresses a meaningful problem. The strongest part is the idea of connecting team decisions with actual ownership transfers in Jira. With a simpler experience and a few improvements around permissions and validation, the app would be easier to trust and adopt."
 
 Camden Huffman (Litchfield Software), a pilot user, raised the case of a transition made by an automation rule being refused out of sight; after the fix, every refusal is written to Activity. Camden, quoted with permission: "surfacing the blocked transition in Activity is exactly what was missing". A rerun of Camden's two scenarios is planned, not done.
+
+Sam (Sam4), maker of Modelpin for Jira, installed the judging copy on a test site in December 2026 and ran three scenarios with one account, up to the practice verdict. Two points from that run are fixed: an accepted practice read-back now says "No contradiction in the read-back" and that it is not the verdict, and a person who cannot add decisions is told that a team-managed project they create makes them its administrator. Each point raised, and what was done, is in `docs/READINESS.md` ("Outside feedback, as it arrived").
 
 ## License
 

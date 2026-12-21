@@ -12,7 +12,7 @@ The project reasonably fits the theme and reasonably uses the required APIs and 
 |---|---|---|
 | Technological Implementation | Does the app feel like a genuine, working, non-trivial implementation when tested, not a shallow wrapper or a single hardcoded demo path? | Pure rule core with tests; read-back teach-back, validator, governance, bounce autopsy; no hardcoded demo path (README "Try it in 3 minutes"); the Rovo, MCP and Teamwork Graph modules |
 | Design | A complete, coherent product experience, not a technical proof of concept | One panel and one project page; verdict first; labelled model text; guide checklist; accessibility notes (README) |
-| Potential Impact | A credible, specific case for a real problem for a real audience, and does the solution address it based on what is demonstrated? | `docs/DEVPOST.md` problem section with cited studies, `docs/MARKET.md`, the video; a pilot plan in `docs/PILOT.md` (no result yet) |
+| Potential Impact | A credible, specific case for a real problem for a real audience, and does the solution address it based on what is demonstrated? | `docs/DEVPOST.md` problem section with cited studies, `docs/MARKET.md`, the video; outside trials and reviews in `docs/READINESS.md`; a pilot plan in `docs/PILOT.md` (no result yet) |
 | Innovation/Idea | How creative and novel is the concept, and does it differ from existing concepts? | The receiver's read-back refused by plain code; the model never decides |
 | Presentation | Does the video show the project working end to end? Does the pitch say what problem is solved, for whom and why it matters? Is it easy to follow? | The video (4:11, chapters labelled by criterion in its description); the Devpost "For judges" table; README "Claims, and where to check them" |
 
