@@ -94,9 +94,9 @@ Left: the cut keeps the 100 that Jira returns first, so the newest work items ar
 
 One Gemini critique, 2026-11-17. Two points were about the rule itself: any date in a read-back addresses a date limit, and one addressed constraint addresses the whole decision. Both are as designed: the read-back shows that a decision was addressed, a later date is refused as a contradiction by the next check, and the panel says "addressed, not understood". No change. The other points were about wording for a reader of a pitch, which this diff is not.
 
-## Independent review, 2026-11-17
+## Technical review, 2026-11-17
 
-An outside technical review read the code at 4d4f7e0 and set ten acceptance tests. Where each stands:
+A technical review by a member of the Devpost team read the code at 4d4f7e0 and set ten acceptance tests. Where each stands:
 
 | Test | Where it stands |
 |---|---|
